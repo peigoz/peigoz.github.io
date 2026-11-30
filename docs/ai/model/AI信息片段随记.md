@@ -38,8 +38,12 @@ TOP@n 表示前 n 个结果中相关检索的正确性：
 
 - Azure：[https://portal.azure.com](https://portal.azure.com/#home) —— 微软云服务平台，常用来申请 Azure OpenAI 等模型 API 资源
 - Bunny：[https://bunny.net/](https://bunny.net/) —— 海外文件存储与 CDN 服务，适合放图片、静态资源
-- MinerU：[https://mineru.net/](https://mineru.net/) —— 文档解析服务，把 PDF 等文件转成可检索的 Markdown 文本
-- SoMark：[https://docs.somark.cn/documentation](https://docs.somark.cn/documentation) —— 文档解析服务，把 PDF 等文件转成可检索的 Markdown 文本，使用OXR模型
+
+## 文档解析 API 服务
+
+- MinerU：[https://mineru.net/](https://mineru.net/) —— 把 PDF 等文件转成可检索的 Markdown 文本
+- SoMark：[https://docs.somark.cn/documentation](https://docs.somark.cn/documentation) ——把 PDF 等文件转成可检索的 Markdown 文本，使用OXR模型
+- DocLing：[https://docling.cn/docling/](https://docling.cn/docling/) —— 把 PDF 等文件转成可检索的 Markdown 文本，支持直接模型语义分块作为RAG召回使用
 
 ### WebSeach API 服务
 
