@@ -48,6 +48,7 @@ export const sidebarCache = {
     "常用unix命令.md",
   ],
   "./docs/engineer-basic/structure-algorithm": [
+    "关于算法.md",
     "三角形最小路径和(120).md",
     "二叉树的DFS.md",
     "快速排序.md",

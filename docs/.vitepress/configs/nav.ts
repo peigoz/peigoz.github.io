@@ -33,7 +33,7 @@ export const nav = [
     items: [
       { text: '设计模式', link: '/engineer-basic/design-pattern/如何优雅的解耦if-else' },
       { text: '操作系统', link: '/engineer-basic/operation-system/常用unix命令' },
-      { text: '数据结构与算法', link: '/engineer-basic/structure-algorithm/二叉树的DFS' },
+      { text: '数据结构与算法', link: '/engineer-basic/structure-algorithm/关于算法' },
       { text: '代码协同', link: '/engineer-basic/team/Volta常用命令' },
     ],
   },
