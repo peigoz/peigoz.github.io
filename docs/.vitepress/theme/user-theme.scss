@@ -33,20 +33,34 @@
  *
  * el-blue 的色阶是为按钮设计的，直接当主题色偏亮：
  *   brand-1 #409eff 白底仅 2.78:1。
- * 这里换为淡蓝（约 205°），压深并降低饱和度一档，浅色 5.23:1。
+ * 这里换为淡蓝（约 205°），压深并降低饱和度一档，浅色 4.83:1。
  * ------------------------------------------------------------------ */
 html.user-theme:root {
-  --vp-c-brand-1: #35719f; /* 白底 5.23:1 —— 链接、导航激活项 */
+  --vp-c-brand-1: #3977a4; /* 白底 4.83:1 —— 链接、导航激活项 */
   --vp-c-brand-2: #28577e; /* 7.62:1 —— hover 加深 */
-  --vp-c-brand-3: #35719f; /* 实心按钮底，白字 5.23:1 */
+  --vp-c-brand-3: #3977a4; /* 实心按钮底，白字 4.83:1 */
   --vp-c-brand-soft: #e6f2fd; /* 淡蓝落在色块上：表头、引用块、hover */
 }
 
 html.dark.user-theme:root {
-  --vp-c-brand-1: #a8d2f5; /* #1b1b1f 上 10.79:1 —— 真正的淡蓝 */
-  --vp-c-brand-2: #cfe9fd; /* 13.68:1 —— hover 提亮 */
-  --vp-c-brand-3: #35719f; /* 白字 5.23:1 */
+  --vp-c-brand-1: #b3d9f9; /* #1b1b1f 上 11.62:1 —— 轻微提亮 */
+  --vp-c-brand-2: #cfe9fd; /* 13.68:1 —— 文字 hover 提亮，不作白字按钮底 */
+  --vp-c-brand-3: #35719f; /* 白字 5.23:1 —— 暗黑实心按钮底 */
   --vp-c-brand-soft: #14263a;
+}
+
+/* ------------------------------------------------------------------
+ * 暗黑实心按钮：brand-2 同时承担链接/分页的 hover 文字色，不能压深；
+ * 主题包却把它用作白字按钮背景（#cfe9fd 上白字仅 1.26:1）。
+ * 只覆盖「品牌色背景 + 白字」的场景，统一走 brand-3。
+ * ------------------------------------------------------------------ */
+html.dark.user-theme .sugar-button--primary:not(.is-text),
+html.dark.user-theme .VPButton.brand:hover,
+html.dark.user-theme .sugar-pagination.is-background .sugar-pager li:not(.disabled).is-active,
+html.dark.user-theme .el-pagination-wrapper .sugar-pagination li.is-active.number,
+html.dark.user-theme .recommend-container li:nth-child(3) .num {
+  background-color: var(--vp-c-brand-3);
+  border-color: var(--vp-c-brand-3);
 }
 
 html.user-theme .vp-doc {
