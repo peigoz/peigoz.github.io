@@ -23,8 +23,8 @@ docs/.vitepress/
 └── theme/
     ├── index.ts            # 主题入口：继承 BlogTheme，注册 XmindViewer 组件，引入两份样式
     ├── style.scss          # 布局层重载：首页背景图、侧边栏折叠动画
-    ├── user-theme.scss     # 主题色 + 正文配色重载（已启用）
-    ├── components/         # XmindViewer.vue、Loading.vue
+    ├── user-theme.scss     # 主题色 + 正文配色重载（默认启用，可整体启停）
+    ├── components/         # XmindViewer.vue、Loading.vue、UserThemeToggle.vue
     └── assets/             # 首页背景图（浅色/深色 webp）
 ```
 
@@ -32,7 +32,8 @@ docs/.vitepress/
 
 - **动态侧边栏**：`sidebar.ts` 在构建时递归扫描 `docs/`，按 `dirname-translate.ts` 把目录名翻译成中文标题。新增子分类目录若不登记映射表，侧边栏会显示英文目录名。
 - **顺序持久化**：生成结果写回 `sidebar-cache.ts`。手动调顺序直接改该文件的数组即可；但**再跑一次构建会被重写**，需要在 `sidebar.ts` 的排序逻辑里调整。
-- **主题色覆盖**：`user-theme.scss` 顶部用 `:root:root` 覆盖 `--vp-c-brand-*`，而不是改 `blog-theme.ts` 的 `themeColor: 'el-blue'`。原因与约束见根文档「配色体系」。
+- **主题色覆盖**：`user-theme.scss` 用 `html.user-theme:root` 覆盖 `--vp-c-brand-*`，而不是改 `blog-theme.ts` 的 `themeColor: 'el-blue'`。原因与约束见根文档「配色体系」。
+- **淡蓝主题启停**：`user-theme.scss` 全部规则挂在 `html.user-theme` 下，导航栏 `UserThemeToggle.vue`（`nav-bar-content-after` 插槽，黑白模式按钮旁）增删该类实现整体加载/卸载；偏好存 `localStorage('user-theme')`，`config.mts` 的 head 内联脚本首屏前恢复，默认启用。
 - **llmstxt 插件**：`config.mts` 的 `vite.plugins` 引入 `vitepress-plugin-llms`，构建时产出 `llms.txt` / `llms-full.txt`。
 - **移动端缩放禁用**：`head` 中覆盖 viewport 并引入 `/js/disable-user-zoom.js`。
 
@@ -55,6 +56,7 @@ docs/.vitepress/
 | 站点标题、description、sitemap、head | `config.mts` |
 | 首页背景图、布局类样式 | `theme/style.scss` |
 | 品牌色、正文配色 | `theme/user-theme.scss` |
+| 淡蓝主题开关行为 | `theme/components/UserThemeToggle.vue` + `config.mts` head 脚本 |
 
 ## 注意事项
 

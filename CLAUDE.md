@@ -117,7 +117,7 @@ pnpm serve
 
 ## 配色体系
 
-主题色在 `docs/.vitepress/theme/user-theme.scss` 顶部用 `:root:root` 覆盖，不直接使用 `@sugarat/theme` 内置的 `el-blue` 原值（`:root:root` 用于压过 `html[theme="el-blue"]` 的 `(0,1,1)` 权重，避免依赖 CSS 打包顺序）。
+主题色在 `docs/.vitepress/theme/user-theme.scss` 顶部用 `html.user-theme:root` 覆盖，不直接使用 `@sugarat/theme` 内置的 `el-blue` 原值（该权重 (0,2,1) 用于压过 `html[theme="el-blue"]` 的 `(0,1,1)`，避免依赖 CSS 打包顺序）。整个 `user-theme.scss` 挂在 `html.user-theme` 类下，导航栏「切换主题」按钮可整体启停（默认启用）。
 
 | 变量 | 浅色 | 深色 | 用途 |
 | ------ | ------ | ------ | ------ |
@@ -148,6 +148,7 @@ pnpm serve
 
 ## 变更记录 (Changelog)
 
+- **2026-12-01（二）**：新增「切换主题」按钮。新建 `theme/components/UserThemeToggle.vue`（调色板图标 + localStorage 持久化），`theme/index.ts` 包一层 Layout 把它注入 `nav-bar-content-after` 插槽（黑白模式按钮旁）；`user-theme.scss` 全部选择器挂到 `html.user-theme` 下实现整体加载/卸载，`config.mts` head 加内联脚本首屏前恢复状态（默认启用，避免闪烁）。
 - **2026-12-01**：合并主题样式。将 `rainbow-azure.scss`（仅变量定义）的淡蓝色值并入 `user-theme.scss`（变量定义 + 消费规则），删除前者并移除 `theme/index.ts` 中对应 import，消除「变量定义与消费规则分属两文件、后者被注释导致主题不生效」的隐患。根文档配色体系表与约束第 3 条对比度数字同步更新为现值（brand-1 浅 `#35719f`/深 `#a8d2f5` 等）。
 - **2026-10-29（二）**：模块结构同步「目录迁移」后的真实结构（`basic`→`frontend`，`senior` 拆为 `backend`/`ai`/`frontend/senior`）。根文档模块索引、Mermaid 图与统计数字全部重写；6 个模块文档生成到 `.claude/modules/`（位于 `docs/` 之外，避免被 VitePress 编译为可访问页面），修复了原有 5 个模块文档的失效链接。
 - **2026-10-29**：重做主题配色。`user-theme.scss` 顶部覆盖 `el-blue` 品牌色阶（`--vp-c-brand-1/2/3/soft`）为可读深蓝；`.vp-doc` 内链接、列表符号、引用边框、行内代码、h6、em、删除线统一修正到 ≥ 4.5:1；新增「配色体系」章节与配色约束。

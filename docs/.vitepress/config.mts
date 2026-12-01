@@ -36,6 +36,12 @@ export default defineConfig({
           'width=device-width,width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no',
       },
     ],
+    // 首屏前恢复「淡蓝主题」开关状态（user-theme.scss 全部规则挂在 html.user-theme 下），避免闪烁
+    [
+      'script',
+      {},
+      `document.documentElement.classList.toggle('user-theme', localStorage.getItem('user-theme') !== 'off')`,
+    ],
     // 百度 sitemap
     [ 'meta', {name: 'baidu-site-verification', content: 'codeva-6sNx91wnES'} ],
     // 搜狗 sitemap
@@ -61,6 +67,9 @@ export default defineConfig({
       label: '目录',
     },
     // 默认文案修改
+    // 黑白模式切换按钮的悬停提示（默认英文 Switch to light/dark theme）
+    lightModeSwitchTitle: '切换到浅色模式',
+    darkModeSwitchTitle: '切换到深色模式',
     returnToTopLabel: '回到顶部',
     sidebarMenuLabel: '相关文章',
     lastUpdatedText: '上次更新于',

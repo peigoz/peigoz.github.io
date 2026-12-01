@@ -45,3 +45,24 @@ html.dark .VPHome::before {
   opacity: 0;
   overflow: hidden;
 }
+
+// 导航栏排序：插槽 nav-bar-content-after 的 DOM 位置在 social-links 之后，
+// 用 order 把「切换主题」栏目排到暗黑切换按钮（.appearance）之前，形成独立一栏
+// （分隔线画在 UserThemeToggle 的 ::before 上；.translations + .appearance 的
+// 兄弟分隔线按 DOM 顺序仍落在按钮与暗黑按钮之间，视觉正好衔接）。
+// search/menu/translations 保持默认 order:0，仍排在按钮左侧
+.VPNavBar .content-body .user-theme-nav {
+  order: 1;
+}
+.VPNavBar .content-body .appearance {
+  order: 2;
+}
+.VPNavBar .content-body .social-links {
+  order: 3;
+}
+.VPNavBar .content-body .extra {
+  order: 4;
+}
+.VPNavBar .content-body .hamburger {
+  order: 5;
+}
