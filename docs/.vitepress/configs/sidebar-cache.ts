@@ -10,6 +10,7 @@ export const sidebarCache = {
     "RAG查询质量优化.md",
   ],
   "./docs/ai/essay": [
+    "为什么AI时代我看好Rust.md",
     "我对AI的一些看法.md",
   ],
   "./docs/backend/basic": [
