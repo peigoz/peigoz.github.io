@@ -18,6 +18,7 @@ export const sidebarCache = {
   ],
   "./docs/backend/sql": [
     "数据库基本概念.md",
+    "乐观更新和悲观更新.md",
     "Mysql 基本概念.md",
     "Redis 常用数据结构和应用场景.md",
   ],
