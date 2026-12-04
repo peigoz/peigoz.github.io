@@ -110,6 +110,7 @@ export const sidebarCache = {
     "利用 Async 和 Await 创建一个并发任务队列.md",
   ],
   "./docs/mixture/tools": [
+    "用 herdr 在手机远程控制自己的Agent干活.md",
     "软件推荐.md",
     "开发者工具推荐.md",
     "低成本拥有自己的一个博客网站.md",
