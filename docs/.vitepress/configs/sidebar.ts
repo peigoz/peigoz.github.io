@@ -44,7 +44,8 @@ getDirs('./docs').forEach(d => {
       .map(md => {
         const name = md.name.replace('.md$', '')
         const link = `/${d.name}/${subDir.name}/${name}`
-        const idx = sidebarCache[subDirPath]?.indexOf(name) ?? globalIdx++
+        const cacheIdx = sidebarCache[subDirPath]?.indexOf(name) ?? -1
+        const idx = cacheIdx === -1 ? globalIdx++ : cacheIdx
 
         return {
           idx,
