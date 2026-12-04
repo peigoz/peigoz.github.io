@@ -6,6 +6,7 @@ export const sidebarCache = {
   ],
   "./docs/ai/agent": [
     "Agent 开发思维导图.md",
+    "Agent开发实践资产.md",
     "AI设计模式理解与能力选择.md",
     "RAG查询质量优化.md",
   ],

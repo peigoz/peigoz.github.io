@@ -15,7 +15,7 @@ const blogTheme = getThemeConfig({
   // search: false,
 
   // markdown 图表支持（会增加一定的构建耗时）
-  // mermaid: true
+  mermaid: true,
   comment: {
     type: 'giscus',
     options: {

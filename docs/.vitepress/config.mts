@@ -95,8 +95,13 @@ export default defineConfig({
     ],
   },
   markdown: {
-    config: md => {
-      md.use(fmTitlePlugin)
+    // 注意：VitePress 的 extends 合并对函数键是直接覆盖（mergeConfig 中
+    // markdown.config 命中 merged[key] = value），自己的 config 会整体顶掉
+    // 主题生成的 config（内含 mermaid、tabs、timeline、group-icons 等插件）。
+    // 因此必须先手动调用主题的 config，再挂载自有插件。
+    config: (...args) => {
+      blogTheme.markdown?.config?.(...args)
+      args[0].use(fmTitlePlugin)
     },
   },
 })
