@@ -8,6 +8,8 @@ isShowComments: true
 publish: true
 ---
 
+![rustai](https://blog.peigoz.cn/peigo/2026-12-05-17-28-19.png)
+
 ## 前言
 
 &emsp;&emsp;GitHub Copilot 刚出来的时候，按一下 Tab 就能补全整个函数，当时我就觉得，这对强类型语言太友好了——强弱类型语言之间的开发效率差距，会被 AI 逐渐抹平。到了 VibeCoding 时代，一个人可以并发多个 Agent 同时跑多个任务，单论开发效率，弱类型和强类型语言已经几乎没有差距，因为这个时候，人的注意力才是更明显的短板。
