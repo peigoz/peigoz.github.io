@@ -9,6 +9,7 @@ export const sidebarCache = {
     "Agent开发实践资产.md",
     "AI设计模式理解与能力选择.md",
     "RAG查询质量优化.md",
+    "谈谈我对Agent的理解（一）.md",
   ],
   "./docs/ai/essay": [
     "为什么AI时代我看好Rust.md",
@@ -46,6 +47,7 @@ export const sidebarCache = {
   ],
   "./docs/engineer-basic/design-pattern": [
     "如何优雅的解耦if-else.md",
+    "架构设计三大原则.md",
   ],
   "./docs/engineer-basic/operation-system": [
     "常用unix命令.md",
