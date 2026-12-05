@@ -21,7 +21,6 @@ export default defineConfig({
   // base,
   lang: 'zh-cn',
   title: '别来无恙',
-  description: '每天更新自己，慢慢理解世界',
   lastUpdated: true,
   // 详见：https://vitepress.dev/zh/reference/site-config#head
   head: [
