@@ -23,5 +23,9 @@ export default {
     BlogTheme.enhanceApp?.(ctx)
     // 注册 XMind 思维导图嵌入组件，文章中通过 <XmindViewer url="..." /> 使用
     ctx.app.component('XmindViewer', XmindViewer)
+    // 注册 <img-auto-parallax> WebComponent，仅客户端加载（define 内部依赖 HTMLElement，SSR 下会报错）
+    if (typeof window !== 'undefined') {
+      import('img-auto-parallax/define')
+    }
   },
 }
