@@ -9,7 +9,8 @@ export const sidebarCache = {
     "Agent开发实践资产.md",
     "AI设计模式理解与能力选择.md",
     "RAG查询质量优化.md",
-    "谈谈我对Agent的理解（一）.md",
+    "关于Agent上下文压缩的一些事.md",
+    "谈谈我对Agent的理解.md",
   ],
   "./docs/ai/essay": [
     "为什么AI时代我看好Rust.md",
