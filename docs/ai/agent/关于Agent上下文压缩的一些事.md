@@ -12,7 +12,7 @@ top: 3
 
 Agent 跑上 50 轮，上下文就快满了：要么 API 直接报错，要么模型的推理质量因为注意力分散断崖式下降，压缩不是可选项。如果不是直接用市面上已经内置压缩的成熟框架，如 `@mariozechner/pi-coding-agent`、`deepagents`、`@openai/agents`、`@anthropic-ai/claude-agent-sdk`，而是基于 `langchain/langgraph` 定制业务 Agent，那细节就得按自己的业务手动实现。这篇总结一些常用的压缩手段。
 
-![context-window-20261216-232258-1](https://blog.peigoz.cn/peigo/2026-12-16-23-24-20.png)
+![context-window-20261216-232258-1](https://blog.peigoz.cn/peigo/2026-12-16-23-24-20.png-to.webp)
 
 ## 触发时机
 
@@ -181,7 +181,7 @@ const COMPRESS_PROMPT = `你是一个对话压缩系统。你的任务是把 Age
 5. **压缩有失败的可能性**——网络问题、模型超时等原因都可能导致失败。失败了除了重试，还得有最终兜底。Claude Code 的 Auto-compact 连续失败 3 次后返回原始消息列表，不做任何压缩。OpenClaw 采用了激进的工具结果截断，把所有大的 `tool result` 一次性砍到极限。同时整个摘要流程有一个 5 分钟的硬性超时。
 6. **用便宜的模型做压缩**——压缩本身不需要复杂推理能力，只需要按我们提供的模板填表就够了。这种情况下主力模型做压缩太贵了，一般用一个小模型就可以了，Claude Code 用的也不是 Opus 而是更轻量的模型。
 
-![agent-llm-200k-167k-13k-20k-claude-20261216-232321-1](https://blog.peigoz.cn/peigo/2026-12-16-23-25-00.png)
+![agent-llm-200k-167k-13k-20k-claude-20261216-232321-1](https://blog.peigoz.cn/peigo/2026-12-16-23-25-00.png-to.webp)
 
 ### 摘要总结
 

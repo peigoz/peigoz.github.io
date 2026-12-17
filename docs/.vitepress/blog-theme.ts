@@ -34,6 +34,12 @@ const blogTheme = getThemeConfig({
     // [TODO]: 动态展示隐藏内容
     analyzeTitles: {},
   },
+  imageStyle: {
+    coverPreview: {
+      rule: BLOG_ASSET_BASE,
+      suffix: '-to618.webp'
+    }
+  },
 
   // 主题色修改
   themeColor: 'el-blue',
