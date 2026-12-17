@@ -5,6 +5,7 @@ tags:
  - AI
 isShowComments: true
 publish: true
+cover: https://blog.peigoz.cn/peigo/2026-12-04-23-44-28.webp
 ---
 
 ## 前言
@@ -63,7 +64,7 @@ Skill 仓库：[https://github.com/peigoz/skills](https://github.com/peigoz/skil
 
 `text-to-image` 生成的图片是这种手绘风格的：  
 
-  ![transformer](https://blog.peigoz.cn/peigo/2026-12-04-23-27-43.png)
+  ![transformer](https://blog.peigoz.cn/peigo/2026-12-04-23-27-43.png-to.webp)
 
 ## 其他
 

@@ -58,7 +58,7 @@ export PATH="$HOME/.local/bin:$PATH"
 
 Mac 端软件截图：
 
-![mac-herdrapp](https://blog.peigoz.cn/peigo/278afff0b7226564.png)
+![mac-herdrapp](https://blog.peigoz.cn/peigo/278afff0b7226564.png-to.webp)
 
 ### 装手机端
 
@@ -66,7 +66,7 @@ Mac 端软件截图：
 
 手机端软件截图：
 
-<img src="https://blog.peigoz.cn/peigo/03748e6c81d6d71b.jpg" alt="herdr-mobile"  height="852" />
+<img src="https://blog.peigoz.cn/peigo/03748e6c81d6d71b.jpg-to.webp" alt="herdr-mobile"  height="852" />
 
 ### 电脑先开「远程控制」权限
 

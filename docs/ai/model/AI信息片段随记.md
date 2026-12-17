@@ -31,7 +31,7 @@ publish: true
 ## 中文向量模型
 
 TOP@n 表示前 n 个结果中相关检索的正确性：  
-![中文向量模型对比](https://blog.peigoz.cn/peigo/2025-08-19-23-49-01.png)
+![中文向量模型对比](https://blog.peigoz.cn/peigo/2025-08-19-23-49-01.png-to.webp)
 
 ## Agent 长期记忆
 
@@ -69,7 +69,7 @@ TOP@n 表示前 n 个结果中相关检索的正确性：
 ## 相关框架
 
 - Agent 全链路检测方案：LangSmith、LangFuse、OpenTelemetry.
-![Agent全链路检测方案](https://blog.peigoz.cn/peigo/2026-09-19-19-01-41.png)
+![Agent全链路检测方案](https://blog.peigoz.cn/peigo/2026-09-19-19-01-41.png-to.webp)
 - Agent长期记忆方案：Mem0、Claude-mem
 
 ## 知识库方案
@@ -83,4 +83,4 @@ AgentRAG（传统方式解决多跳） VS LLMWiKi（提前编译知识库解决�
 
 ### 指标评估
 
-![RAG指标评估](https://blog.peigoz.cn/peigo/2026-11-19-19-11-06.png)
+![RAG指标评估](https://blog.peigoz.cn/peigo/2026-11-19-19-11-06.png-to.webp)

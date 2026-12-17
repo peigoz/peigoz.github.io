@@ -37,7 +37,10 @@ const blogTheme = getThemeConfig({
   imageStyle: {
     coverPreview: {
       rule: BLOG_ASSET_BASE,
-      suffix: '-to618.webp'
+      // 七牛云图片处理：已压缩的 -to.webp 换成更小的 -to240.webp；原图（jpg/png/webp）直接追加 -to240.webp
+      replace: (url) => {
+        return url.replace(/-to\.webp$/, '').replace(/(\.(jpg|jpeg|png|webp))(\?.*)?$/, '$1-to240.webp$3')
+      }
     }
   },
 
@@ -50,7 +53,7 @@ const blogTheme = getThemeConfig({
   buttonAfterArticle: {
     openTitle: '赞赏',
     closeTitle: '下次一定',
-    content: `<img src="${BLOG_ASSET_BASE}/qrcode-wechat.png">`,
+    content: `<img src="${BLOG_ASSET_BASE}/qrcode-wechat.png-to.webp">`,
     icon: 'wechatPay',
   },
   authorList: [
