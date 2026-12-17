@@ -1,5 +1,5 @@
 ---
-title: Agent开发实践资产
+title: AI 工具分享
 date: 2026-12-04 21:53:39
 tags:
  - AI
@@ -9,9 +9,9 @@ publish: true
 
 ## 前言
 
-最近在研究 Claude Code 的实现，把自己攒下来的两处资产记一下：一个是 Super Agent 仓库，一个是平时自己用的几个 Skills。
+最近在研究 Claude Code 的实现，把自己平时写的一些工具分享一下：一个是 Super Agent 仓库，一个是平时自己用的几个 Skills。
 
-![agentwork](https://blog.peigoz.cn/peigo/2026-12-04-23-44-28.webp)
+<img-auto-parallax src="https://blog.peigoz.cn/peigo/2026-12-04-23-44-28.webp" alt="agentwork" />
 
 ## Super Agent：手写的实践仓库
 

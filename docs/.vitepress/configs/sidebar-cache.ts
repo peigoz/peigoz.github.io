@@ -3,10 +3,10 @@ export const sidebarCache = {
     "大模型提示词技巧.md",
     "AI信息片段随记.md",
     "Agent使用技巧整理.md",
+    "Agent工具分享.md",
   ],
   "./docs/ai/agent": [
     "Agent 开发思维导图.md",
-    "Agent开发实践资产.md",
     "AI设计模式理解与能力选择.md",
     "RAG查询质量优化.md",
     "关于Agent上下文压缩的一些事.md",

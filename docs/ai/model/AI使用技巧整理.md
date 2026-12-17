@@ -1,5 +1,5 @@
 ---
-title: Agent 使用技巧整理
+title: AI 使用技巧整理
 date: 2026-03-07 17:30:38
 tags:
   - AI
