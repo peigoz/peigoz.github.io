@@ -6,6 +6,7 @@ tags:
  - Rust
 isShowComments: true
 publish: true
+cover: https://blog.peigoz.cn/peigo/2026-12-16-23-56-54.png-to.webp
 ---
 
 ## 前言
@@ -14,7 +15,7 @@ publish: true
 
 &emsp;&emsp;那么，什么语言最适合 VibeCoding？我的答案是 Rust。我认为 Rust 在未来会越来越受欢迎，下面是我的几点判断。
 
-![ai-rust-tab-rust-20261216-235631-1](https://blog.peigoz.cn/peigo/2026-12-16-23-56-54.png-to.webp)
+<img-auto-parallax src="https://blog.peigoz.cn/peigo/2026-12-16-23-56-54.png-to.webp" alt="ai-rust" />
 
 ## 古法编程时代 Rust 的局限性
 
