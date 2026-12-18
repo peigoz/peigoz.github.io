@@ -6,8 +6,6 @@ tags:
  - Rust
 isShowComments: true
 publish: true
-cover: https://blog.peigoz.cn/peigo/2026-12-16-23-56-54.png-to.webp
-hiddenCover: true
 ---
 
 ## 前言

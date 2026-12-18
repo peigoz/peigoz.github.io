@@ -43,7 +43,9 @@ const blogTheme = getThemeConfig({
       }
     }
   },
-
+  coverRule: [
+    { element: 'img-auto-parallax', attr: 'src' }
+  ],
   // 主题色修改
   themeColor: 'el-blue',
 

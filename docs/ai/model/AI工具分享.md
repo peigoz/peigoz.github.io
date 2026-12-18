@@ -5,8 +5,6 @@ tags:
  - AI
 isShowComments: true
 publish: true
-cover: https://blog.peigoz.cn/peigo/2026-12-04-23-44-28.webp
-hiddenCover: true
 ---
 
 ## 前言
