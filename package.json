@@ -27,7 +27,7 @@
     "sass": "^1.107.1",
     "typescript": "^7.0.2",
     "vitepress": "1.6.4",
-    "vitepress-plugin-frontmatter": "^2.0.1",
+    "vitepress-plugin-frontmatter": "^2.0.2",
     "vitepress-plugin-llms": "^1.14.0"
   },
   "pnpm": {

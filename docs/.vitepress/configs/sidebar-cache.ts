@@ -117,6 +117,7 @@ export const sidebarCache = {
     "用 herdr 在手机远程控制自己的Agent干活.md",
     "软件推荐.md",
     "开发者工具推荐.md",
+    "博客插件.md",
     "低成本拥有自己的一个博客网站.md",
     "定时获取免费SSL证书.md",
   ]
