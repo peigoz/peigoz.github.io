@@ -55,6 +55,12 @@ export default defineConfig({
   // vitepress-plugin-llms: 构建时生成 llms.txt / llms-full.txt,供 LLM 高效读取站点内容
   vite: {
     plugins: [llmstxt()],
+    // Vite 5 默认走 Sass legacy JS API，Dart Sass 2.0 将移除，切到 modern-compiler，待 VitePress 2.0 版本移除
+    css: {
+      preprocessorOptions: {
+        scss: { api: 'modern-compiler' },
+      },
+    },
     // img-auto-parallax 用 new URL('../models/xxx.onnx', import.meta.url) 找模型。
     // 预构建后 import.meta.url 指向 .vitepress/cache/deps，dev 下模型路径 404 回退成
     // index.html（`<!DO` 开头），ONNX 解析报 magic word 错误。排除预构建即可按真实路径解析。
