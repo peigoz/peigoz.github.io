@@ -11,7 +11,7 @@ publish: true
 
 最近在研究 Claude Code 的实现，把自己平时写的一些工具分享一下：一个是 Super Agent 仓库，一个是平时自己用的几个 Skills。
 
-<img-auto-parallax src="https://blog.peigoz.cn/peigo/2026-12-04-23-44-28.webp" alt="agentwork" />
+<img-auto-parallax src="https://blog.peigoz.cn/peigo/ai-super-agent-loop-rag-text-to-image-20261219-191616.png-to.webp" alt="ai-super-agent-loop-rag-text-to-image" />
 
 ## Super Agent：手写的实践仓库
 
@@ -61,9 +61,9 @@ Skill 仓库：[https://github.com/peigoz/skills](https://github.com/peigoz/skil
 - **frontend-design**：A 畜官方的前端设计规范，写 UI 时候用。
 - **sigma**：学习、复盘和总结新知识点时用。
 
-`text-to-image` 生成的图片是这种手绘风格的：  
+`text-to-image` 生成的图片是这种手绘风格的：
 
-  ![transformer](https://blog.peigoz.cn/peigo/2026-12-04-23-27-43.png-to.webp)
+![transformer](https://blog.peigoz.cn/peigo/2026-12-04-23-27-43.png-to.webp)
 
 ## 其他
 

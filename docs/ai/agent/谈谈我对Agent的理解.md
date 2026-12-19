@@ -12,7 +12,7 @@ top: 1
 
 近期一直在做 Agent 相关的研究和实践，这里结合自己的理解，聊聊 Agent 到底是怎么工作的。这篇主要讲调用相关的部分，下篇聊调用之外的 Harness 工程。
 
-![agent-prompt-tools-context-memory-knowle-20261216-225436-1](https://blog.peigoz.cn/peigo/2026-12-16-22-57-13.png-to.webp)
+![agent-prompt-tools-context-memory-knowledge](https://blog.peigoz.cn/peigo/2026-12-16-22-57-13.png-to.webp)
 
 ## 正文
 
@@ -164,7 +164,7 @@ Knowledge 和 Memory 一样，都来自模型之外；不同的是 Memory 来自
 渐进式加载 Memory 和 Knowledge，说白了是在正确的时间让 Agent 拿到它自身以外的信息，涉及来源准确、有效管理、精准召回三件事，背后已经单独发展出一门更加复杂的工程。
 :::
 
-![agent-agent-question-answer-chat-questio-20261216-225500](https://blog.peigoz.cn/peigo/2026-12-16-22-59-03.png-to.webp)
+![agent-question-answer-chat-question](https://blog.peigoz.cn/peigo/2026-12-16-22-59-03.png-to.webp)
 
 ## 一点思考
 
