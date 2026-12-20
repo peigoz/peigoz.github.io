@@ -12,9 +12,9 @@ top: 1
 
 近期一直在做 Agent 相关的研究和实践，这里结合自己的理解，聊聊 Agent 到底是怎么工作的。这篇主要讲调用相关的部分，下篇聊调用之外的 Harness 工程。
 
-![agent-prompt-tools-context-memory-knowledge](https://blog.peigoz.cn/peigo/2026-12-16-22-57-13.png-to.webp)
+<img-auto-parallax src="https://blog.peigoz.cn/peigo/2026-12-16-22-57-13.png-to.webp" alt="agent-prompt-tools-context-memory-knowledge" />
 
-## 正文
+## Agent 是什么？
 
 在我看来，目前的 Agent 用一个公式就能表达：`Answer = Chat(Question)`，这里的 Question 包含了所有提供给模型的文本。
 

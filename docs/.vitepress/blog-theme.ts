@@ -31,6 +31,7 @@ const blogTheme = getThemeConfig({
      * 阅读时间分析展示位置
      */
     readingTimePosition: 'inline',
+    hiddenCover: true,
     // [TODO]: 动态展示隐藏内容
     analyzeTitles: {},
   },

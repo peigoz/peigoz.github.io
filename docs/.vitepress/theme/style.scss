@@ -24,7 +24,7 @@ html.dark .VPHome::before {
 // 覆盖 @sugarat/theme 的 `.VPDoc .content main img { max-height: 300px }`：
 // 否则图片被压成 688×300，配合正文里的 object-fit: contain 还会左右留空边
 html .VPDoc .content main img {
-  max-height: 360px;
+  max-height: none;
 }
 
 // popover 公告样式
