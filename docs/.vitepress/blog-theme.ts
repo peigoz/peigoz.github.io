@@ -1,6 +1,6 @@
 // 主题独有配置
 import { getThemeConfig } from '@sugarat/theme/node'
-import { BLOG_ASSET_BASE } from './configs/constants'
+import { BLOG_ASSET_BASE } from './configs/constants.ts'
 
 // 开启RSS支持（RSS配置）
 // import type { Theme } from '@sugarat/theme'

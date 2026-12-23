@@ -2,6 +2,7 @@
   "name": "peigoz-blog",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "author": "peigoz",
   "license": "MIT",
   "scripts": {

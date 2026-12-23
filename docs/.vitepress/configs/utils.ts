@@ -1,6 +1,6 @@
 import { readdirSync } from 'fs'
 import { Dirent } from 'fs'
-import { excludeDir } from './sidebar'
+import { excludeDir } from './sidebar.ts'
 
 export const getDirs = (path: string): Dirent[] => {
   return readdirSync(path, { withFileTypes: true }).filter(

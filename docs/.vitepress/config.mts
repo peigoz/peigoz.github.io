@@ -1,9 +1,9 @@
 import { defineConfig } from 'vitepress'
 // 导入主题的配置
-import { blogTheme } from './blog-theme'
-import { nav } from './configs/nav'
-import { sidebar } from './configs/sidebar'
-import { BLOG_ASSET_BASE } from './configs/constants'
+import { blogTheme } from './blog-theme.ts'
+import { nav } from './configs/nav.ts'
+import { sidebar } from './configs/sidebar.ts'
+import { BLOG_ASSET_BASE } from './configs/constants.ts'
 import { fmTitlePlugin } from 'vitepress-plugin-frontmatter'
 import llmstxt from 'vitepress-plugin-llms'
 // 如果使用 GitHub/Gitee Pages 等公共平台部署
