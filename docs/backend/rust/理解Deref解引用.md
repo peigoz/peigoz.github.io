@@ -1,5 +1,5 @@
 ---
-title: 理解Deref解引用
+title: 理解 Deref 解引用
 date: 2025-06-18 09:00:40
 tags:
  - Rust

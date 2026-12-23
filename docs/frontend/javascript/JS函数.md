@@ -1,5 +1,5 @@
 ---
-title: JS函数
+title: JS 函数
 date: 2021-01-22 17:41:15
 tags:
   - JavaScript
@@ -141,12 +141,12 @@ $().test() // 1. $是一个函数 2. $执行后返回的是一个对象
 2. arguments
    1. arguments 是一个类数组对象。，它也可以通过索引来操作数据，也可以获取长度。
    2. 在调用函数时，我们所传递的实参都会在 arguments 中保存。
-   3. arguments.length 可以用来获取实参的长度。
+   3. `arguments.length` 可以用来获取实参的长度。
    4. 即使不定义形参，也可以通过 arguments 来使用实参，只是比较麻烦。（arguments[0]，表示第一个实参，arguments[1]，表示第二个实参...依此类推）
    5. arguments 有一个属性 callee，这个属性对应一个函数对象，即当前正在指向的函数的对象
 3. callee
    1. callee 是 arguments 对象的一个属性。它可以用于引用该函数的函数体内当前正在执行的函数。这在函数的名称是未知时很有用，例如在没有名称的函数表达式 （也称为 “匿名函数”） 内。
-   2. 当一个函数必须调用自身的时候，避免使用 arguments.callee()，要么通过给函数表达式一个名字，要么使用一个函数声明
+   2. 当一个函数必须调用自身的时候，避免使用 `arguments.callee()`，要么通过给函数表达式一个名字，要么使用一个函数声明
 
 ```javascript
 function create() {
@@ -178,7 +178,7 @@ var result = create()(5) // returns 120 (5 * 4 * 3 * 2 * 1)
 1. 以函数的形式调用时，this 永远都是 window。（函数本质上就相当于 window 对象的方法）
 2. 以方法的形式调用时，this 就是调用方法的那个对象。
 3. 当以构造函数的形式调用时，this 就是新创建的那个对象。
-4. 使用 call()和 apply()方法调用时，this 是指定的那个对象。
+4. 使用 `call()` 和 `apply()` 方法调用时，this 是指定的那个对象。
 
    ```JavaScript
    function Person(color) {
@@ -214,7 +214,7 @@ var result = create()(5) // returns 120 (5 * 4 * 3 * 2 * 1)
    ```
 
 5. 如何确定 this 的值？
-   1. test()：window
-   2. p.test()： p
-   3. new test()： 新创建的对象
+   1. `test()`：window
+   2. `p.test()`： p
+   3. `new test()`： 新创建的对象
    4. p.call(obj)：obj

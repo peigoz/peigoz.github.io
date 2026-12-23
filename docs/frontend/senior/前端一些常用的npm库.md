@@ -1,5 +1,5 @@
 ---
-title: 前端一些常用的npm库
+title: 前端一些常用的 npm 库
 date: 2022-06-10 23:50:10
 tags:
   - Tool
@@ -51,7 +51,7 @@ publish: true
 8. mitt 一个小而精美的模拟事件总线的发布订阅库，
 9. crypto-js 是一个纯 javascript 写的加密算法类库 ，可以非常方便地在 javascript 进行 MD5、SHA1、SHA2、SHA3、RIPEMD-160 哈希散列，进行 AES、DES、Rabbit、RC4、Triple DES 加解密
 10. nanoid 生成唯一 id 的库，性能比 uuid 要好
-11. comlink 谷歌的专用于 webWorker 的库，原始基于 RPC 实现 postMessage 和 ES6 代理
+11. comlink 谷歌的专用于 webWorker 的库，原始基于 RPC 实现 `postMessage` 和 ES6 代理
 
 ## 表单验证
 
@@ -79,7 +79,7 @@ publish: true
 ## 动画库
 
 1. Anime.js 一个 JavaScript 动画库，可以处理 CSS 属性，单个 CSS 转换，SVG 或任何 DOM 属性以及 JavaScript 对象
-2. Velocity 一个高效的 Javascript 动画引擎，与 jQuery 的 \$.animate () 有相同的 API，同时还支持彩色动画、转换、循环、画架、SVG 支持和滚动等效果
+2. Velocity 一个高效的 Javascript 动画引擎，与 jQuery 的 `$.animate()` 有相同的 API，同时还支持彩色动画、转换、循环、画架、SVG 支持和滚动等效果
 3. Vivus 一个零依赖的 JavaScript 动画库，可以让我们用 SVG 制作动画，使其具有被绘制的外观
 4. GreenSock JS 一个 JavaScript 动画库，用于创建高性能、零依赖、跨浏览器动画，已在超过 400 万个网站上使用，并且可以在 React、Vue、Angular 项目中使用
 5. Scroll Reveal 零依赖，为 web 和移动浏览器提供了简单的滚动动画，以动画的方式显示滚动中的内容
@@ -104,7 +104,7 @@ publish: true
 2. dom-to-image 一个可以将任意 DOM 节点转换为用 JavaScript 编写的矢量（SVG）或光栅（PNG 或 JPEG）图像的库
 3. pica 一个在浏览器中调整图像大小，而不会出现像素失真，处理速度非常快的图片处理库
 4. Lena.js 一个轻量级的可以给你图像加各种滤镜的 js 库
-5. Compressor.js 一个使用本地 canvas.toBlob API 进行图像有损压缩的 js 库
+5. Compressor.js 一个使用本地 `canvas.toBlob` API 进行图像有损压缩的 js 库
 6. Fabric.js 一个易于使用的基于 HTML5 canvas 元素的图片编辑器
 7. merge-images 一个将多张图片合并成一张图的 js 插件
 8. cropperjs 一款强大的图片裁切库，支持灵活的图片裁切方式

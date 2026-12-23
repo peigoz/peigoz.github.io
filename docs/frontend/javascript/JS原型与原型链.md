@@ -1,5 +1,5 @@
 ---
-title: JS面向对象
+title: JS 面向对象
 date: 2021-01-23 17:28:07
 tags:
   - JavaScript
@@ -14,7 +14,7 @@ publish: true
 4. 当我们访问对象的一个属性或方法时，它会先在对象自身中寻找，如果有则直接使用，如果没有则会去原型对象中寻找，如果找到则返回。如果没有则继续沿着原型链往下寻找，直到原型链尽头（null）为止。
 5. 我们创建构造函数时，可以将这些对象共有的属性和方法统一放到该构造函数的原型对象中，这样不用分别为每一个对象添加，实现同一类的实例可以共同访问该原型对象，也不会污染到全局作用域，就可以使每个对象都具有这些属性和方法。
 6. 使用 in 检查对象中是否含有某个属性时，如果对象中没有但是原型中有，也会返回 true。
-   可以使用 hasOwnProperty 方法检查对象自身中（**不包含原型对象**）是否含有某个属性。有则会返回 true
+   可以使用 `hasOwnProperty` 方法检查对象自身中（**不包含原型对象**）是否含有某个属性。有则会返回 true
 
 ```JavaScript
 
@@ -43,7 +43,7 @@ ms.__proto__.__proto__.__proto__ == null;
 ## 原型链概念
 
 1. 原型对象也是对象，它也有原型。当我们在使用一个对象的属性或方法时，① 会先在自身中寻找，自身中如果有，则直接使用，② 如果没有则去原型对象中寻找，如果原型对象中有则使用，③ 如果没有则继续去原型对象的原型中寻找。 知道找到 Object 对象（这里指最外层 MyClass 对象）的原型，Object 对象的原型没有原型。如果在 Object 的原型中依然没有找到，则返回 undefined。
-2. 当我们直接在页面中打印一个对象时，实际上是输出该对象的 toString()方法的返回值。如果我们希望输出对象时不输出默认的 `[object Object]` 返回值，可以为对象添加一个 toString()方法（修改默认 toString()方法）。
+2. 当我们直接在页面中打印一个对象时，实际上是输出该对象的 `toString()` 方法的返回值。如果我们希望输出对象时不输出默认的 `[object Object]` 返回值，可以为对象添加一个 `toString()` 方法（修改默认 `toString()` 方法）。
 
 ```JavaScript
 var per = new Person("apple",18,"男");
@@ -63,7 +63,7 @@ console.log(per);  //实际上是console.log(per.toString());
    2. 原型对象中有一个属性 constructor，它指向函数对象
    3. 构造函数和它的原型对象是相互引用的关系
    4. 图解如下
-      ![prototype与constructor](https://blog.peigoz.cn/peigo/2021-01-23-21-37-30.jpg-to.webp)
+      ![prototype 与 constructor](https://blog.peigoz.cn/peigo/2021-01-23-21-37-30.jpg-to.webp)
 2. 给原型对象添加属性（一般都是方法）
 
    1. 作用：函数的所有实例对象自动拥有原型中的属性（方法）
@@ -92,7 +92,7 @@ console.log(per);  //实际上是console.log(per.toString());
 3. 显式原型与隐式原型
    1. 每个函数 function 都有一个 prototype，即显式原型（属性）
    2. 每个实例对象都有一个**\_\_proto\_\_**，可称为隐式原型（属性）
-   3. 对象的隐式原型的值为其对应构造函数的显式原型的值（fun.\_\_proto\_\_ = Fun.prototype）
+   3. 对象的隐式原型的值为其对应构造函数的显式原型的值（fun.\_\_proto\_\_ = `Fun.prototype`）
    4. 所有函数（Fun）的隐式原型**\_\_proto\_\_**属性的值都是一样的，等于 Function（JS 内置函数对象） 的显式原型 prototype 的值。
    5. 内存结构图解
       ![显式原型与隐式](https://blog.peigoz.cn/peigo/2021-01-23-21-42-34.png-to.webp)
@@ -134,7 +134,7 @@ fn.test()
    2. 如果没有，在沿着**\_\_proto\_\_**这条链向上寻找，找到返回
    3. 如果最终没有找到，返回 undefined
 4. 构造函数/原型/实体对象的关系（图解）
-   ![构造函数/原型/实体对象的关系1](https://blog.peigoz.cn/peigo/2021-01-23-21-58-53.png-to.webp)
+   ![构造函数/原型/实体对象的关系 1](https://blog.peigoz.cn/peigo/2021-01-23-21-58-53.png-to.webp)
 5. 构造函数/原型/实体对象的关系 2（图解）
    ![构造函数/原型/实体对象的关系](https://blog.peigoz.cn/peigo/2021-01-23-21-24-16.png-to.webp)
 6. 原型链的补充：

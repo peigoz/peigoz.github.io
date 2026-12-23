@@ -1,5 +1,5 @@
 ---
-title: web性能优化话题
+title: web 性能优化话题
 date: 2022-04-12 23:28:11
 tags:
   - Web
@@ -13,12 +13,12 @@ publish: true
    - html 压缩：HTML 代码压缩就是压缩这些在文本文件中有意义，但是在 HTML 中不显示的字符，包括空格，制表符，换行符等，还有一些其他意义的字符，如 HTML 注释也可以被压缩。
    - 如何进行 html 压缩：
      1. 使用在线网站进行压缩（现代一般使用 webpack 等打包压缩）
-     2. nodejs 提供了 html-minifier 工具
+     2. nodejs 提供了 `html-minifier` 工具
      3. 后端模板引擎渲染压缩
    - css 压缩：删除无效代码、css 语义合并（多使用简写属性）
    - 如何进行 css 压缩：
      1. 使用在线网站进行压缩
-     2. 使用 html-minifier 对 html 中的 css 进行压缩
+     2. 使用 `html-minifier` 对 html 中的 css 进行压缩
      3. 使用 clean-css 对 css 进行压缩
    - js 压缩与混乱：
      1. 无效字符的删除
@@ -27,7 +27,7 @@ publish: true
      4. 代码保护
    - 如何进行 js 压缩和混乱：
      1. 使用在线网站进行压缩
-     2. 使用 html-minifier 对 html 中的 js 进行压缩 3· 使用 uglifyjs2 对 js 进行压缩
+     2. 使用 `html-minifier` 对 html 中的 js 进行压缩 3· 使用 uglifyjs2 对 js 进行压缩
    - 文件合并存在的问题：
      1. 首屏渲染问题
      2. 缓存失效问题
@@ -103,13 +103,13 @@ publish: true
 3. 页面展示的依赖关系维护
 4. 预加载方式：
    1. 直接设置 image 标签的 src，display:none
-   2. 使用 new Image()对象
-   3. 使用 XMLHttpRequest()请求
-5. 原生 jquery：preload.js. 预加载方式：
+   2. 使用 `new Image()` 对象
+   3. 使用 `XMLHttpRequest()` 请求
+5. 原生 jquery：`preload.js`. 预加载方式：
    1. 直接设置 image 标签的 src，display:none
-   2. 使用 new Image()对象
-   3. 使用 XMLHttpRequest()请求
-6. 原生 jquery：preload.js
+   2. 使用 `new Image()` 对象
+   3. 使用 `XMLHttpRequest()` 请求
+6. 原生 jquery：`preload.js`
 
 ## 重绘和回流
 
@@ -150,9 +150,9 @@ publish: true
    3. 实战优化点：
       1. 用 translate 替代 top 改变，top 会触发 Layout 回流，translate 不会
       2. 用 opacity 替代 visibility，前提要将 opacity 所修改的图层独立出去。visibility 会触发 Print 重绘，opacity 重绘和回流都不会触发
-      3. 不要一条一条地修改 DOM 的样式，预先定义好 class，然后修改 DOM 的 className
+      3. 不要一条一条地修改 DOM 的样式，预先定义好 class，然后修改 DOM 的 `className`
       4. 把 DOM 离线后修改，比如：先把 DOM 给 display:none （有一次 Reflow），然后你修改 100 次，然后再把它显示出来
-      5. 不要把 DOM 结点的属性值（offsetHeight offsetWidth）放在一个循环里当成循环里的变量，可使用一个变量储存起来它的值，不要多次读取
+      5. 不要把 DOM 结点的属性值（`offsetHeight` `offsetWidth`）放在一个循环里当成循环里的变量，可使用一个变量储存起来它的值，不要多次读取
       6. 不要使用 table 布局，可能很小的一个小改动会造成整个 table 的重新布局
       7. 动画实现的速度的选择，选择合适的动画速度和间隔时间
       8. 对于动画新建图层

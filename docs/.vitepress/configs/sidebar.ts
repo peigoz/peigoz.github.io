@@ -21,6 +21,12 @@ const extractNavOrder = (items: any[]): Record<string, string[]> => {
   return map
 }
 
+/** 侧边栏展示名：文件名不含空格（保证 URL 干净），展示时在中文与英文/数字间补空格 */
+const formatTitle = (name: string) =>
+  name
+    .replace(/([\u4e00-\u9fff])([A-Za-z0-9])/g, '$1 $2')
+    .replace(/([A-Za-z0-9])([\u4e00-\u9fff])/g, '$1 $2')
+
 export const excludeDir = ['.vitepress', 'public']
 const sidebar: Record<string, any> = {}
 
@@ -62,7 +68,7 @@ getDirs('./docs').forEach(d => {
       collapsed: true,
       items: files.map((file, idx) => {
         return {
-          text: `${idx + 1}. ${file.name}`,
+          text: `${idx + 1}. ${formatTitle(file.name.replace(/\.md$/, ''))}`,
           link: file.link,
         }
       }),

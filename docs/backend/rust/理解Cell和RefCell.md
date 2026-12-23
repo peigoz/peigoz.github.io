@@ -1,5 +1,5 @@
 ---
-title: 理解Cell和RefCell
+title: 理解 Cell 和 RefCell
 date: 2025-06-16 06:19:04
 tags:
   - Rust
@@ -126,7 +126,7 @@ println!("{},{}", s1, s2);
 
 ## 总结
 
-1. `Cell` 只适用于 `Copy` 类型（常见的 Copy 类型见 [Rust 中的拷贝和克隆](./Rust%20中的拷贝和克隆.md)），用于提供值，而 `RefCell` 用于提供引用
+1. `Cell` 只适用于 `Copy` 类型（常见的 Copy 类型见 [Rust 中的拷贝和克隆](./Rust中的拷贝和克隆.md)），用于提供值，而 `RefCell` 用于提供引用
 2. `Cell` 不会 `panic`，而 `RefCell` 会， `RefCell` 只是将借用规则从编译期推迟到程序运行期，并不能帮你绕过这个规则
 3. `RefCell` 适用于需要内部可变性时或者一个引用被在多处代码使用、修改以至于难于管理借用关系时，用来简化程序代码
 4. 优先使用 `Cell`，性能更佳

@@ -29,7 +29,8 @@ hidden: true
 
 - 模型的结构化输出
 - 模型的 Memory 管理
-- 传统 Rag和 AgentRag 的区别是什么
+- 传统 Rag 和 AgentRag 的区别是什么
+- RAG 分块策略优化
 <!-- - 136 题只出现一次的数组，理解 Vue 编译优化的位运算
 - 146LRU 缓存理解 Keep-alive 缓存的设计
 - 最长递增子序列尽可能去复用久的 DOM 节点理解虚拟 DOM 的 Diff 算法优化

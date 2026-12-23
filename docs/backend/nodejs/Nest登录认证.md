@@ -1,5 +1,5 @@
 ---
-title: Nest登录认证
+title: Nest 登录认证
 date: 2021-06-29 19:04:43
 tags:
   - Node
@@ -14,7 +14,7 @@ publish: true
    npm install --save @nestjs/passport passport @nestjs/jwt passport-jwt
    ```
 
-2. 创建 jwt.strategy.ts，用来验证 token，当 token 有效时，允许进一步处理请求，否则返回 401(Unauthorized)
+2. 创建 `jwt.strategy.ts`，用来验证 token，当 token 有效时，允许进一步处理请求，否则返回 401(Unauthorized)
 
    ```ts
    import { ExtractJwt, Strategy } from 'passport-jwt'
@@ -43,7 +43,7 @@ publish: true
    }
    ```
 
-3. 创建 auth.service.ts，上面的 jwt.strategy.ts 会使用这个服务校验 token，并且提供了创建 token 的方法：
+3. 创建 `auth.service.ts`，上面的 `jwt.strategy.ts` 会使用这个服务校验 token，并且提供了创建 token 的方法：
 
    ```ts
    import { JwtService } from '@nestjs/jwt'
@@ -94,7 +94,7 @@ publish: true
    export class FeaturesModule {}
    ```
 
-5. 使用 @UseGuards(AuthGuard()) 来对需要认证的 API 进行身份校验：
+5. 使用 `@UseGuards(AuthGuard())` 来对需要认证的 API 进行身份校验：
 
    ```ts
    import {

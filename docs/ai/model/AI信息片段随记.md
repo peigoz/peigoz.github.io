@@ -1,5 +1,5 @@
 ---
-title: AI信息片段随记（持续更新中...）
+title: AI 信息片段随记（持续更新中...）
 date: 2025-08-19 23:47:15
 tags:
   - AI
@@ -20,7 +20,7 @@ publish: true
 - 语音合成：F5-TTS、火山引擎
 - 图像类：Real-ESRGAN、LaMa
 - 时序类：Chronos-Bolt（销量流量预测）
-- 视频合成模型：Seedance、Kling、Magi-2、MiniMax、Wan等
+- 视频合成模型：Seedance、Kling、Magi-2、MiniMax、Wan 等
 - 本地可以用 ollama，企业部署一般使用 vllm。
 - 工作流： dify、coze、n8n 等智能体工作流平台
 - AI 绘图领域：Stable Diffusion、 Black Forest Labs 团队的 FLUX 、智谱清言的 CogView 模型以及快手的可灵 AI
@@ -46,8 +46,8 @@ TOP@n 表示前 n 个结果中相关检索的正确性：
 ### 文档解析 API 服务
 
 - MinerU：[https://mineru.net](https://mineru.net/) —— 把 PDF 等文件转成可检索的 Markdown 文本
-- SoMark：[https://docs.somark.cn/documentation](https://docs.somark.cn/documentation) ——把 PDF 等文件转成可检索的 Markdown 文本，使用OXR模型
-- DocLing：[https://docling.cn/docling](https://docling.cn/docling/) —— 把 PDF 等文件转成可检索的 Markdown 文本，支持直接模型语义分块作为RAG召回使用
+- SoMark：[https://docs.somark.cn/documentation](https://docs.somark.cn/documentation) ——把 PDF 等文件转成可检索的 Markdown 文本，使用 OXR 模型
+- DocLing：[https://docling.cn/docling](https://docling.cn/docling/) —— 把 PDF 等文件转成可检索的 Markdown 文本，支持直接模型语义分块作为 RAG 召回使用
 
 ### WebSeach API 服务
 
@@ -63,14 +63,14 @@ TOP@n 表示前 n 个结果中相关检索的正确性：
 - 非关系型数据库： MongoDB
 - 全文检索数据库：ElasticSearch
 - 缓存中间件：Redis
-- 对象存储： Minio、RustFS、云OSS服务
+- 对象存储： Minio、RustFS、云 OSS 服务
 - 消息队列：RabbitMQ
 
 ## 相关框架
 
 - Agent 全链路检测方案：LangSmith、LangFuse、OpenTelemetry.
-![Agent全链路检测方案](https://blog.peigoz.cn/peigo/2026-09-19-19-01-41.png-to.webp)
-- Agent长期记忆方案：Mem0、Claude-mem
+![Agent 全链路检测方案](https://blog.peigoz.cn/peigo/2026-09-19-19-01-41.png-to.webp)
+- Agent 长期记忆方案：Mem0、Claude-mem
 
 ## 知识库方案
 
@@ -78,9 +78,9 @@ AgentRAG（传统方式解决多跳） VS LLMWiKi（提前编译知识库解决�
 
 传统方式检索路径：
 
-- 路径：问题重写 （可选）=> 关键词BM25 + 向量化检索 => RRF 加权融合 + Rerank 重排
-- 强专业领域： 可加上HyDE假设文档检索
+- 路径：问题重写 （可选）=> 关键词 BM25 + 向量化检索 => RRF 加权融合 + Rerank 重排
+- 强专业领域： 可加上 HyDE 假设文档检索
 
 ### 指标评估
 
-![RAG指标评估](https://blog.peigoz.cn/peigo/2026-11-19-19-11-06.png-to.webp)
+![RAG 指标评估](https://blog.peigoz.cn/peigo/2026-11-19-19-11-06.png-to.webp)

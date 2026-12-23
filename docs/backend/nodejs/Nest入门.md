@@ -1,5 +1,5 @@
 ---
-title: Nest入门
+title: Nest 入门
 date: 2021-06-27 17:19:29
 tags:
   - Node
@@ -221,7 +221,7 @@ export class TransformInterceptor<T> implements NestInterceptor<T, Response<T>> 
 
 ### Pipes（管道）
 
-1. Pipe 是具有 @Injectable() 装饰器的类，并实现了 PipeTransform 接口。通常 pipe 用来将输入数据转换为所需的输出或者处理验证。
+1. Pipe 是具有 `@Injectable()` 装饰器的类，并实现了 PipeTransform 接口。通常 pipe 用来将输入数据转换为所需的输出或者处理验证。
 
 ```ts
 //这是一个 ValidationPipe， 会根据元数据和对象实例，去构建原有类型，然后配合DTO 中的 class-validator 和 class-transformer ，可以更方便地对参数进行校验。
@@ -368,11 +368,11 @@ async function bootstrap() {
    - 资源使用者（controller） - 就是那些需要使用到容器中管理的那些资源的消费者了
      有些情况下，资源提供者本身即是提供者也是使用者。记住一点，只要依赖于其他资源的对象，它就是一个资源使用者。
 3. NestJS 命令行工具提供的代码生成器功能，可以帮我们快速生成一个模块（Module）代码文件。
-   1. 在 Nest 项目下执行 `nest g module product` 后，可以看到项目的 src 目录下多了一个 product 子目录，且下面生成了一个名为 product.module.ts 的模块代码文件。
-   2. 执行命令 `nest g service product`，可以在 product 目录下生成了一个名为 product.service.ts 的文件，以及一个同名的 spec 文件，前者就是一个典型的类资源提供者，后者是它对应的单元测试类。
-   3. 执行命令 `nest g co product`，可以在 product 目录又生成了一个名为 product.controller.ts 的文件，以及一个同名的 spec 文件。
+   1. 在 Nest 项目下执行 `nest g module product` 后，可以看到项目的 src 目录下多了一个 product 子目录，且下面生成了一个名为 `product.module.ts` 的模块代码文件。
+   2. 执行命令 `nest g service product`，可以在 product 目录下生成了一个名为 `product.service.ts` 的文件，以及一个同名的 spec 文件，前者就是一个典型的类资源提供者，后者是它对应的单元测试类。
+   3. 执行命令 `nest g co product`，可以在 product 目录又生成了一个名为 `product.controller.ts` 的文件，以及一个同名的 spec 文件。
 4. 在 MVC 模式中，controller 通过 model 获取数据。对应的，在 Nestjs 中，controller 负责处理传入的请求，并调用对应的 service 完成业务处理，返回对客户端的响应。
-5. 如果需要在所有请求之前加上 prefix，可以在 main.ts 中直接设置 GlobalPrefix
+5. 如果需要在所有请求之前加上 prefix，可以在 `main.ts` 中直接设置 GlobalPrefix
 
 ```ts
 //main.ts
@@ -389,7 +389,7 @@ bootstrap()
 
 ### Nest 中一个容器注入的例子
 
-1. 步骤一：将 Car 类使用 @Injectable 装饰器，声明成其可被容器进行注入的资源
+1. 步骤一：将 Car 类使用 `@Injectable` 装饰器，声明成其可被容器进行注入的资源
 
    ```ts
    // car.ts
@@ -466,7 +466,7 @@ bootstrap()
 
 #### 一、使用类作为提供者，称为 ClassProvider
 
-1. 它也是我们日常开发中会最经常用到的一种资源提供者。一个普通的类，通过添加 @Injectable 装饰器，就可以成为一个资源提供者。
+1. 它也是我们日常开发中会最经常用到的一种资源提供者。一个普通的类，通过添加 `@Injectable` 装饰器，就可以成为一个资源提供者。
 2. 资源提供者是需要先经过注册之后才能被容器所使用。资源提供者的注册工作是在模块（Module）中进行的。
 
 ```ts
@@ -628,7 +628,7 @@ export class CategoryService {
 }
 ```
 
-值得注意的是，当你的代码中指定了资源注入，而容器中却并没有相应资源的时候，程序会报错。但有时候你的代码期望这样工作：如果程序中提供了配置信息，则使用该配置信息，否则使用默认配置信息。这种情况下，作为注入资源的配置信息显然是可选的，即使没有，程序也不该出错。NestJS 当然考虑到了这一点，它提供了 @Optional 装饰器来满足上述场景：
+值得注意的是，当你的代码中指定了资源注入，而容器中却并没有相应资源的时候，程序会报错。但有时候你的代码期望这样工作：如果程序中提供了配置信息，则使用该配置信息，否则使用默认配置信息。这种情况下，作为注入资源的配置信息显然是可选的，即使没有，程序也不该出错。NestJS 当然考虑到了这一点，它提供了 `@Optional` 装饰器来满足上述场景：
 
 ```ts
 @Injectable()
@@ -696,7 +696,7 @@ export class ProductService {
 }
 ```
 
-以上的 2 个类之间有互相依赖关系，各自需要注入对方。如果未使用代码中 NestJS 框架提供的 forwardRef () 工具函数，就会报错提示找不到依赖的资源；而使用后，容器可以正确处理互相使用 forwardRef () 函数标记过的类。
+以上的 2 个类之间有互相依赖关系，各自需要注入对方。如果未使用代码中 NestJS 框架提供的 `forwardRef()` 工具函数，就会报错提示找不到依赖的资源；而使用后，容器可以正确处理互相使用 `forwardRef()` 函数标记过的类。
 
 该工具函数也可作用于 2 个模块之间，解决模块间的循环依赖：
 
@@ -714,7 +714,7 @@ export class ProductModule {}
 export class CategoryModule {}
 ```
 
-除了使用上面提到的 forwardRef () 工具函数，NestJS 还另外提供了一种可行的方式来解决循环依赖，那就是模块引用（Module Reference）。模块引用解决问题的思路是：不通过容器的自动依赖注入，而由我们自己来控制。
+除了使用上面提到的 `forwardRef()` 工具函数，NestJS 还另外提供了一种可行的方式来解决循环依赖，那就是模块引用（Module Reference）。模块引用解决问题的思路是：不通过容器的自动依赖注入，而由我们自己来控制。
 
 通过在类中注入框架提供的 ModuleRef，并在模块初始化的生命周期函数中进行手动查找所需要的资源实例，就能避免自动注入时的尴尬问题：
 
@@ -746,7 +746,7 @@ export class CategoryService implements OnModuleInit {
    - 请求（REQUEST）- 针对于每个请求生成一个实例，请求处理结束后销毁
    - 零时（TRANSIENT）- 为每个资源消费者生成一个专用实例
      如果没有特别的原因，建议不要使用 SINGLETON 以外的方式，因为其他两种方式会增加系统消耗，影响到程序的性能。
-4. 我们可以在类的 @Injectable 装饰器中指定范围：
+4. 我们可以在类的 `@Injectable` 装饰器中指定范围：
 
    ```ts
    //service
@@ -783,8 +783,8 @@ AService <- BService <- CService
 
 ### 模块的创建
 
-1. 通过在一个普通的类上添加 @Module 装饰器声明来创建。
-2. @Module 装饰器有 4 个配置项，它们的作用分别如下：
+1. 通过在一个普通的类上添加 `@Module` 装饰器声明来创建。
+2. `@Module` 装饰器有 4 个配置项，它们的作用分别如下：
    1. imports - 需要引入其他模块或者第三方模块，需要将它注册到 imports
    2. providers - 属于当前模块的资源提供者
    3. controllers - 属于当前模块的路由控制器
@@ -965,7 +965,7 @@ export class CatsController {
    在 Java 中，通常会有 DAO（Data Access Object， 数据访问对象）层，DAO 中包含了各种数据库的操作方法。通过它的方法，对数据库进行相关的操作。DAO 主要作用是分离业务层与数据层，避免业务层与数据层耦合。
    在 Nestjs 中，可以用 TypeORM 作为你的 DAO 层，它支持 MySQL / MariaDB / PostgreSql / CockroachDB / SQLite / Microsoft SQL Server / Oracle / MongoDB / NoSQL。
    在 service 调用 DAO （在 Nestjs 中是各种 ORM 工具或者自己封装的 DAO 层）实现数据库的访问，进行数据的处理整合。
-   在 typeORM 中数据库的表对应的就是一个类，通过定义一个类来创建实体。实体（Entity）是一个映射到数据库表（或使用 MongoDB 时的集合）的类，通过 @Entity() 来标记。
+   在 typeORM 中数据库的表对应的就是一个类，通过定义一个类来创建实体。实体（Entity）是一个映射到数据库表（或使用 MongoDB 时的集合）的类，通过 `@Entity()` 来标记。
 
 ```ts
 import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm'
@@ -999,7 +999,7 @@ export class User {
 
 ```
 
-使用 @InjectRepository() 修饰器注入 对应的 Repository，就可以在这个 Repository 对象上进行数据库的一些操作。
+使用 `@InjectRepository()` 修饰器注入 对应的 Repository，就可以在这个 Repository 对象上进行数据库的一些操作。
 
 ```ts
 import { Injectable } from '@nestjs/common'

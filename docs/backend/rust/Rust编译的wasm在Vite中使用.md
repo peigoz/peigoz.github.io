@@ -1,5 +1,5 @@
 ---
-title: Rust编译的 wasm 在 Vite 中使用
+title: Rust 编译的 wasm 在 Vite 中使用
 date: 2025-03-17 18:06:20
 tags:
  - Rust
@@ -86,7 +86,7 @@ publish: true
     run();
     ```
 
-3. 使用方式二：pkg 其实是一个 npm 包，可以直接发布至内网并通过 npm 安装使用，但此时需要配置 optimizeDeps 选项（ 支持 [tinyglobby](https://github.com/SuperchupuDev/tinyglobby) 语法  ）避免 wasm 被优化
+3. 使用方式二：pkg 其实是一个 npm 包，可以直接发布至内网并通过 npm 安装使用，但此时需要配置 `optimizeDeps` 选项（ 支持 [tinyglobby](https://github.com/SuperchupuDev/tinyglobby) 语法  ）避免 wasm 被优化
 
     ```js
     // vite.config.js

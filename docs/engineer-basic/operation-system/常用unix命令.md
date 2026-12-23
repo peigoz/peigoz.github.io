@@ -1,5 +1,5 @@
 ---
-title: 常用unix命令
+title: 常用 unix 命令
 date: 2023-08-01 00:02:07
 tags:
  - Linux

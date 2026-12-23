@@ -1,5 +1,5 @@
 ---
-title: JS闭包
+title: JS 闭包
 date: 2021-01-25 20:59:18
 tags:
   - JavaScript

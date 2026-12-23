@@ -1,5 +1,5 @@
 ---
-title: 与DOM坐标计算有关的操作属性
+title: 与 DOM 坐标计算有关的操作属性
 date: 2021-01-21 16:16:55
 tags:
   - JavaScript
@@ -23,7 +23,7 @@ publish: true
 ## offsetWidth、offsetHeight
 
 1. 可以获取元素整个的宽度和高度，包括内容区、内边距和边框。
-2. 与 clientWidth、clientHeight 的区别是 clientWidth、clientHeight 包括了边框
+2. 与 `clientWidth`、`clientHeight` 的区别是 `clientWidth`、`clientHeight` 包括了边框
 
 ## offsetParent
 
@@ -41,7 +41,7 @@ publish: true
 ## scrollLeft、scrollTop
 
 1. 获取水平滚动条和竖直滚动条滚动的距离。
-2. chrome 认为浏览器的滚动条是 body 的，可以通过 body.scrollTop 来获取。而火狐等浏览器认为浏览器的滚动条是 html 的。
+2. chrome 认为浏览器的滚动条是 body 的，可以通过 `body.scrollTop` 来获取。而火狐等浏览器认为浏览器的滚动条是 html 的。
 
 ```JavaScript
 //在chrome浏览器中
@@ -65,6 +65,6 @@ box1.style.top = top + st + "px";
 ```
 
 ::: tip
-当满足 scrollHeight - scrollTop == clientHeight 时，说明垂直滚动条滚动到底。
-当满足 scrollWidth - scrollLeft == clientWidth 时，说明水平滚动条滚动到底
+当满足 `scrollHeight - scrollTop == clientHeight` 时，说明垂直滚动条滚动到底。
+当满足 `scrollWidth - scrollLeft == clientWidth` 时，说明水平滚动条滚动到底
 :::

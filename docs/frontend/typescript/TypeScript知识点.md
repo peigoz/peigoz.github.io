@@ -1,5 +1,5 @@
 ---
-title: TypeScript知识点
+title: TypeScript 知识点
 date: 2021-06-16 21:46:08
 tags:
   - TypeScript

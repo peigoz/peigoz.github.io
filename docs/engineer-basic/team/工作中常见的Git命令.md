@@ -1,5 +1,5 @@
 ---
-title: 工作中常见的Git命令
+title: 工作中常见的 Git 命令
 date: 2023-03-16 00:08:50
 tags:
  - 代码协同
@@ -77,7 +77,7 @@ git cherry-pick XXX #找回删除的提交记录
 
 ## 其他 Tips
 
-### 使用**rimraf**卸载 `node_modules` 文件
+### 使用 **rimraf** 卸载 `node_modules` 文件
 
 1. 安装 `npm i -g rimraf`
 
@@ -90,7 +90,7 @@ git cherry-pick XXX #找回删除的提交记录
 }
   ```
 
-### 工具[ni](https://github.com/antfu/ni)
+### 工具 [ni](https://github.com/antfu/ni)
 
 1. 会自动识别目前项目使用的 npm 工具（npm、yarn、pnpm）并替换为对应命令
 2. 安装 `npm i -g @antfu/ni`
@@ -107,16 +107,16 @@ ni
 
 ### npm ci
 
-1. 使用 npm ci 代替 npm install，这将强制执行 lockfile，避免它与 package.json 文件之间的不一致会导致错误
+1. 使用 `npm ci` 代替 `npm install`，这将强制执行 lockfile，避免它与 `package.json` 文件之间的不一致会导致错误
 
 ### yarn pnpm
 
-1. 使用 pnpm(yarn) import 自动从现有的 npm 安装 node_modules 文件夹生成 pnpm(yarn).lock，尽可能最大限度地减少 lockfile 与现有依赖关系树之间的差异
+1. 使用 pnpm(yarn) import 自动从现有的 npm 安装 `node_modules` 文件夹生成 pnpm(yarn).lock，尽可能最大限度地减少 lockfile 与现有依赖关系树之间的差异
 
 ### git alias
 
-1. window: git 的安装目录下的 etc/profile.d，在 aliases.sh 文件最后面加入以下即可（可根据自己需要自行更改）。
-2. 效果：输入 gp 相当于 git pull
+1. window: git 的安装目录下的 `etc/profile.d`，在 `aliases.sh` 文件最后面加入以下即可（可根据自己需要自行更改）。
+2. 效果：输入 `gp` 相当于 `git pull`
 
 ```sh
 alias g='git'
@@ -141,8 +141,8 @@ alias gcld='git clone --depth 1'
 
 ### gitconfig
 
-1. gitconfig 文件位置：C:\Users\用户名\.gitconfig。加入下列配置
-2. 效果：可以美化 git log 输出
+1. `gitconfig` 文件位置：`C:\Users\用户名\.gitconfig`。加入下列配置
+2. 效果：可以美化 `git log` 输出
 
 ```sh
 [alias]

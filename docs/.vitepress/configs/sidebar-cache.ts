@@ -6,7 +6,7 @@ export const sidebarCache = {
     "AI工具分享.md",
   ],
   "./docs/ai/agent": [
-    "Agent 开发思维导图.md",
+    "Agent开发思维导图.md",
     "AI设计模式理解与能力选择.md",
     "RAG查询质量优化.md",
     "关于Agent上下文压缩的一些事.md",
@@ -22,8 +22,8 @@ export const sidebarCache = {
   "./docs/backend/sql": [
     "数据库基本概念.md",
     "乐观更新和悲观更新.md",
-    "Mysql 基本概念.md",
-    "Redis 常用数据结构和应用场景.md",
+    "Mysql基本概念.md",
+    "Redis常用数据结构和应用场景.md",
   ],
   "./docs/backend/nodejs": [
     "Nest入门.md",
@@ -36,15 +36,15 @@ export const sidebarCache = {
     "影响Node的性能因素.md",
   ],
   "./docs/backend/rust": [
-    "Rust 中的拷贝和克隆.md",
+    "Rust中的拷贝和克隆.md",
     "Rust生命周期的消除规则.md",
-    "Rust编译的 wasm 在 Vite 中使用.md",
+    "Rust编译的wasm在Vite中使用.md",
     "前端视角下的Rust简单概念理解.md",
     "如何在vscode中用rust刷leetcode.md",
     "理解Cell和RefCell.md",
     "理解Deref解引用.md",
     "理解Rc和Arc.md",
-    "理解miri 与 栈借用.md",
+    "理解miri与栈借用.md",
   ],
   "./docs/engineer-basic/design-pattern": [
     "如何优雅的解耦if-else.md",
@@ -111,10 +111,10 @@ export const sidebarCache = {
   "./docs/mixture/interview": [
     "手撕系列.md",
     "数组转对象.md",
-    "利用 Async 和 Await 创建一个并发任务队列.md",
+    "利用Async和Await创建一个并发任务队列.md",
   ],
   "./docs/mixture/tools": [
-    "用 herdr 在手机远程控制自己的Agent干活.md",
+    "用herdr在手机远程控制自己的Agent干活.md",
     "软件推荐.md",
     "开发者工具推荐.md",
     "博客插件.md",

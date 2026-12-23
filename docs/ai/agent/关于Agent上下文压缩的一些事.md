@@ -1,5 +1,5 @@
 ---
-title: 关于Agent上下文压缩的一些事
+title: 关于 Agent 上下文压缩的一些事
 date: 2026-12-13 20:09:34
 tags:
  - AI
@@ -18,7 +18,7 @@ Agent 跑上 50 轮，上下文就快满了：要么 API 直接报错，要么�
 
 阈值设太低会频繁压缩（浪费 LLM 调用），设太高可能来不及压缩就溢出了。Claude Code 的阈值大约在上下文窗口的 87%，OpenClaw 的阈值大约在上下文的 75%。
 
-对于摘要压缩来说，摘要本身需要空间来生成。Claude Code 有一个精确的阈值公式：`触发阈值 = effectiveContextWindow - 13K(缓冲)` —— effectiveContextWindow 是上下文窗口大小减去摘要输出预留的 20K token。对于 200K 窗口的模型，大概是在 167K token 时触发（200K - 20K 摘要 - 13K 缓冲）。换算下来大约是上下文窗口的 87%。
+对于摘要压缩来说，摘要本身需要空间来生成。Claude Code 有一个精确的阈值公式：`触发阈值 = effectiveContextWindow - 13K(缓冲)` —— `effectiveContextWindow` 是上下文窗口大小减去摘要输出预留的 20K token。对于 200K 窗口的模型，大概是在 167K token 时触发（200K - 20K 摘要 - 13K 缓冲）。换算下来大约是上下文窗口的 87%。
 
 一般来说，上下文超过 75% 就可以考虑压缩了，最多不要超过上面的 87%。
 

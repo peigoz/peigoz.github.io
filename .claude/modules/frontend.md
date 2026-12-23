@@ -11,7 +11,7 @@
 | 目录 | 侧边栏名称 | 篇数 | 内容范围 |
 | --- | --- | --- | --- |
 | `html/` | HTML | 1 | HTML 语义化与常见问题 |
-| `css/` | CSS | 2 | CSS 知识点、Flex 布局 |
+| `css/` | CSS | 2 | CSS知识点、Flex布局 |
 | `javascript/` | JavaScript | 13 | 类型与转换、闭包、原型链、事件循环、BOM、面向对象 |
 | `typescript/` | TypeScript | 4 | 知识点总汇、类型区别、类型体操 |
 | `senior/` | 框架与工程化 | 5 | 性能优化、构建工具、npm 生态、Vue/React |

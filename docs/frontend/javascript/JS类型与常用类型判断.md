@@ -1,5 +1,5 @@
 ---
-title: JS类型与常用类型判断
+title: JS 类型与常用类型判断
 date: 2021-01-22 13:02:33
 tags:
   - JavaScript
@@ -165,7 +165,7 @@ fn();  //b是自动释放，b所指向的对象是在后面的某个时刻被垃
 
 ## 通用数据类型判断
 
-1. 除了自定义类使用 instanceof 判断外，其他皆可使用 Object.prototype.toString.call()
+1. 除了自定义类使用 instanceof 判断外，其他皆可使用 `Object.prototype.toString.call()`
 
 ```JavaScript
 // 是否是字符串

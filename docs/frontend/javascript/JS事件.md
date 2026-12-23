@@ -1,5 +1,5 @@
 ---
-title: JS事件详解
+title: JS 事件详解
 date: 2021-01-21 16:57:51
 tags:
   - JavaScript
@@ -37,7 +37,7 @@ window.onload = function () {
 ## 事件的冒泡（Bubble）
 
 1. 所谓的冒泡指的就是事件的向上传导，当后代元素上的事件被触发时，其祖先元素的相同事件也会被触发。
-2. 在开发中大部分情况下冒泡都是有用的，如果不希望发生事件冒泡可以通过事件对象 cancelBubble 来取消冒泡。
+2. 在开发中大部分情况下冒泡都是有用的，如果不希望发生事件冒泡可以通过事件对象 `cancelBubble` 来取消冒泡。
 
 ```javascript
 var s1 = document.getElementById('s1')
@@ -224,12 +224,12 @@ setCapture()
 1. onmousewheel
    1. 该事件会在鼠标滚轮滚动时触发，但是火狐不支持该属性。
    2. 在火狐中需要使用 DOMMousecroll 来绑定滚动事件，且该事件需要通过 `addEventListener()` 函数来绑定。
-2. event.wheelDelta（在 IE 是 window.event.wheelDelta）
+2. `event.wheelDelta`（在 IE 是 `window.event.wheelDelta`）
 
    1. 可以获取鼠标滚轮滚动的方向。
    2. 向上滚动返回 120；向下滚动返回 -120（每滚动一次返回一次）
-   3. wheelDelta 这个值一般不看大小，只看正负。
-   4. wheelDelta 这个属性火狐也不支持，在火狐中需要使用 event.detail 来获取滚动的方向，且向上返回 -3 ，向下返回 3。
+   3. `wheelDelta` 这个值一般不看大小，只看正负。
+   4. `wheelDelta` 这个属性火狐也不支持，在火狐中需要使用 `event.detail` 来获取滚动的方向，且向上返回 -3 ，向下返回 3。
 
    ```JavaScript
    //在IE和chrome中绑定滚轮事件
@@ -312,11 +312,11 @@ setCapture()
    }
    ```
 
-4. keyCode
-   1. 通过 event.keyCode 来获取按键的编码由此来判断是哪个按键被按下。
-   2. 除了 keyCode，事件对象中还提供了以下几个属性：
+4. `keyCode`
+   1. 通过 `event.keyCode` 来获取按键的编码由此来判断是哪个按键被按下。
+   2. 除了 `keyCode`，事件对象中还提供了以下几个属性：
       - altkey 判断 alt 键是否被按下
       - ctrlkey 判断 ctrl 键是否被按下
       - shiftkey 判断 shift 键是否被按下
       - 如果按下则返回 true，否则返回 false。
-   3. 数字 0~9 键的 keyCode 码是 48~57 。
+   3. 数字 0~9 键的 `keyCode` 码是 48~57 。

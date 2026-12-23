@@ -35,18 +35,18 @@
 | 文章 | 主题 |
 | --- | --- |
 | `前端视角下的Rust简单概念理解.md` | 借用/所有权入门 |
-| `Rust 中的拷贝和克隆.md` | Copy vs Clone |
+| `Rust中的拷贝和克隆.md` | Copy vs Clone |
 | `Rust生命周期的消除规则.md` | 生命周期省略 |
 | `理解Deref解引用.md` | Deref 与自动解引用 |
 | `理解Rc和Arc.md` | 引用计数智能指针 |
 | `理解Cell和RefCell.md` | 内部可变性 |
-| `理解miri 与 栈借用.md` | 借用检查工具链 |
-| `Rust编译的 wasm 在 Vite 中使用.md` | wasm-pack + Vite 集成 |
+| `理解 miri 与 栈借用.md` | 借用检查工具链 |
+| `Rust编译的wasm在Vite中使用.md` | wasm-pack + Vite 集成 |
 | `如何在vscode中用rust刷leetcode.md` | 本地刷题环境搭建 |
 
 ### sql/ 与 basic/（4 篇）
 
-`数据库基本概念.md`、`Mysql 基本概念.md`、`Redis 常用数据结构和应用场景.md`、`缓存.md`
+`数据库基本概念.md`、`Mysql基本概念.md`、`Redis常用数据结构和应用场景.md`、`缓存.md`
 
 ## 写作约定
 

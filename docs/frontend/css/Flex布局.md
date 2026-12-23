@@ -1,5 +1,5 @@
 ---
-title: CSS3 Flex布局
+title: CSS3 Flex 布局
 date: 2022-07-13 00:15:17
 tags:
   - CSS
@@ -28,7 +28,7 @@ publish: true
 3. flex 布局
 
    1. 父级盒子：display:flex;
-   2. 兼容其他浏览器：添加浏览器前缀（-webkit-），真实开发工作中，使用 postCss、css-auto-prefix 等插件自动添加
+   2. 兼容其他浏览器：添加浏览器前缀（`-webkit-`），真实开发工作中，使用 postCss、css-auto-prefix 等插件自动添加
    3. 如果父元素用了弹性（flex）布局，子元素不需要浮动（float）
    4. 父元素上的其他属性：
       1. justify-content：子元素水平排列方式

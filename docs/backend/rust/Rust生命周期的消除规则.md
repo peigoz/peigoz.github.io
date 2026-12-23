@@ -1,5 +1,5 @@
 ---
-title: Rust生命周期的消除规则
+title: Rust 生命周期的消除规则
 date: 2025-03-04 18:08:29
 tags:
  - Rust

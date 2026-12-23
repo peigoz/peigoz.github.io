@@ -11,7 +11,7 @@
 | 目录 | 侧边栏名称 | 篇数 | 内容范围 |
 | --- | --- | --- | --- |
 | `design-pattern/` | 设计模式 | 1 | 用策略/表驱动消除 if-else |
-| `operation-system/` | 操作系统 | 1 | 常用 unix 命令 |
+| `operation-system/` | 操作系统 | 1 | 常用unix命令 |
 | `structure-algorithm/` | 数据结构与算法 | 6 | 排序、二叉树、二分、刷题总结 |
 | `team/` | 代码协同 | 4 | Git 工作流与命令、GitHub 搜索、Volta |
 

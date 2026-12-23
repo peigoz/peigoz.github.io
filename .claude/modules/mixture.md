@@ -18,7 +18,7 @@
 | 文章 | 主题 | 规模 |
 | --- | --- | --- |
 | `interview/手撕系列.md` | 手写 Promise、防抖节流、深拷贝等 | 约 1.7 万字，本模块最长 |
-| `interview/利用 Async 和 Await 创建一个并发任务队列.md` | 控制并发数的任务队列实现 | 约 1.6 千字 |
+| `interview/利用Async和Await创建一个并发任务队列.md` | 控制并发数的任务队列实现 | 约 1.6 千字 |
 | `interview/数组转对象.md` | 扁平数组转树结构 | 约 1.6 千字 |
 | `tools/开发者工具推荐.md` | 开发效率工具清单 | 约 3 千字 |
 | `tools/低成本拥有自己的一个博客网站.md` | 用 VitePress + GitHub Pages 建站 | 约 1.8 千字 |

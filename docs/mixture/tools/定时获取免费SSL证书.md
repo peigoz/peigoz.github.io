@@ -9,7 +9,7 @@ publish: true
 
 ## 背景
 
-笔者的博客基于 VitePress 搭建，通过 GitHub Actions 免费部署到 GitHub Pages，并绑定了自己的域名作为自定义域名。因为**没有自己的云主机**（以前有，后来没续费），博客采用CDN加速，强制跳转HTTPS。图床选择了七牛云，图床域名自然也需要一张 SSL 证书。
+笔者的博客基于 VitePress 搭建，通过 GitHub Actions 免费部署到 GitHub Pages，并绑定了自己的域名作为自定义域名。因为**没有自己的云主机**（以前有，后来没续费），博客采用 CDN 加速，强制跳转 HTTPS。图床选择了七牛云，图床域名自然也需要一张 SSL 证书。
 
 以前用的是域名商赠送的一年期免费证书，最近过期时发现免费证书已经变成最长只给 3 个月了。每 3 个月手动换一次显然不现实，于是有了这套自动化流程：
 
@@ -30,7 +30,7 @@ publish: true
 | 本地文件 | 作用 |
 | -------- | ---- |
 | `ssl_cert_manager.sh` | 统一管理入口：申请、续期、部署、定时任务、日志 |
-| `upload_qiniu_ssl.sh` | 调 acme.sh 的 qiniu 钩子部署到七牛云 CDN |
+| `upload_qiniu_ssl.sh` | 调 `acme.sh` 的 qiniu 钩子部署到七牛云 CDN |
 | `upload_tencent_ssl_simple.js` | 调腾讯云 `UploadCertificate` 上传证书 |
 | `upload_tencent_cdn_ssl.sh` | 兼容 crontab 的入口壳，实际执行 `exec node upload_tencent_cdn_ssl.js "$@"` |
 | `upload_tencent_cdn_ssl.js` | Node.js 实现：查重后换绑腾讯云 CDN 域名证书 |
@@ -80,7 +80,7 @@ export Tencent_SecretKey="<你的腾讯云 SecretKey>"
 
 ### 3. 部署到七牛云 CDN：`upload_qiniu_ssl.sh`
 
-部署脚本是 `~/Bash/upload_qiniu_ssl.sh`。核心逻辑：补齐环境变量 → 校验证书目录 → 调用 acme.sh 的 qiniu 钩子。
+部署脚本是 `~/Bash/upload_qiniu_ssl.sh`。核心逻辑：补齐环境变量 → 校验证书目录 → 调用 `acme.sh` 的 qiniu 钩子。
 
 ```sh
 #!/bin/bash

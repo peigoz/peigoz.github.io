@@ -1,5 +1,5 @@
 ---
-title: 用 herdr 在手机远程控制自己的Agent干活
+title: 用 herdr 在手机远程控制自己的 Agent 干活
 date: 2026-12-04 16:54:28
 tags:
   - Tool
@@ -77,7 +77,7 @@ Mac 端软件截图：
 
 Linux 机器则是确保 `sshd` 在跑（`systemctl status sshd`）。验证方式最朴素：在另一台设备上 `ssh 你的电脑` 能登进去，herdr 就能连进去。
 
-Windows则按照 设置 → 应用 → 可选功能 → 安装「OpenSSH 服务器」并启动服务
+Windows 则按照 设置 → 应用 → 可选功能 → 安装「OpenSSH 服务器」并启动服务
 
 ### 把电脑 / 服务器加进手机
 

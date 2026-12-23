@@ -1,5 +1,5 @@
 ---
-title: 浏览器对象模型BOM
+title: 浏览器对象模型 BOM
 date: 2021-01-24 19:00:41
 tags:
   - JavaScript
@@ -27,16 +27,16 @@ console.log(navigator);
    4. `close()`：关闭浏览器窗口。
    5. window 定时器：`setInterval()`、`clearInterval()`、`setTimeout()`、`clearTimeout()`
       ::: tip
-      window 定时器返回一个 Number 类型的数值。这个数值用来作为定时器的唯一标识。创建第一个返回 1，表示这是一号定时器。往后依次累加，且不分 setInterval 和 setTimeout
+      window 定时器返回一个 Number 类型的数值。这个数值用来作为定时器的唯一标识。创建第一个返回 1，表示这是一号定时器。往后依次累加，且不分 `setInterval` 和 `setTimeout`
       :::
 
 ### Navigator
 
 1. 代表当前浏览器的信息，通过该对象可以来识别不同的浏览器。
 2. 由于历史原因，Navigator 对象中的大部分属性都已经不能帮助我们使用浏览器了（失去作用）。
-3. navigator.userAgent
+3. `navigator.userAgent`
 
-   1. 在 IE11 前我们会使用 navigator.userAgent 来判断浏览器的信息，userAgent 是一个字符串，这个字符串中包含有用来描述浏览器信息的内容，不同的浏览器会有不同的 userAgent。
+   1. 在 IE11 前我们会使用 `navigator.userAgent` 来判断浏览器的信息，`userAgent` 是一个字符串，这个字符串中包含有用来描述浏览器信息的内容，不同的浏览器会有不同的 `userAgent`。
    2. 在 IE11 中已经将微软和 IE 相关的标识都去除掉，所以已经无法通过 UserAgent 来识别一个浏览器是否是 IE 了。
    3. 如果不能通过 UserAgent 判断，此时还可以通过一些浏览器中特有的对象来判断浏览器的信息。如：ActiveXObject
 
@@ -77,7 +77,7 @@ console.log(navigator);
 5. `reload()` :
    1. 用于重新加载页面，作用和刷新按钮一样。
    2. 如果在方法中传入一个 true 作为参数，则会强制清空缓存刷新页面，作用和 ctrl+F5 一样。
-6. `replace()`：可以使用一个新的页面替换当前页面，调用完毕也会跳转页面，不同的是，使用 replace()跳转的页面不会生成历史记录，不能使用回退按钮回退页面。
+6. `replace()`：可以使用一个新的页面替换当前页面，调用完毕也会跳转页面，不同的是，使用 `replace()` 跳转的页面不会生成历史记录，不能使用回退按钮回退页面。
 
 ```JavaScript
 console.log(location);
@@ -103,9 +103,9 @@ history.go(1);
 ### Screen
 
 1. 代表用户的屏幕信息，通过该对象可以获取到用户的显示器的相关信息。
-2. screen.width：属性返回以像素计的访问者屏幕宽度。
-3. screen.height：属性返回以像素计的访问者屏幕的高度
-4. screen.availWidth：属性返回访问者屏幕的宽度，以像素计，减去诸如窗口工具条之类的界面特征。
-5. screen.availHeight：属性返回访问者屏幕的高度，以像素计，减去诸如窗口工具条之类的界面特征。
-6. screen.colorDepth：属性返回用于显示一种颜色的比特数。
-7. screen.pixelDepth：属性返回屏幕的像素深度。
+2. `screen.width`：属性返回以像素计的访问者屏幕宽度。
+3. `screen.height`：属性返回以像素计的访问者屏幕的高度
+4. `screen.availWidth`：属性返回访问者屏幕的宽度，以像素计，减去诸如窗口工具条之类的界面特征。
+5. `screen.availHeight`：属性返回访问者屏幕的高度，以像素计，减去诸如窗口工具条之类的界面特征。
+6. `screen.colorDepth`：属性返回用于显示一种颜色的比特数。
+7. `screen.pixelDepth`：属性返回屏幕的像素深度。

@@ -106,8 +106,8 @@ console.log('alert()之后')
 1. H5 规范提供了 js 分线程的实现，取名为 Web Workers
 2. 相关 API
    Worker：构造函数，加载分线程执行的 js 文件
-   Worker.prototype.onmessage：用于接收另一个线程的回调函数
-   Worker.prototype.postMessage：向另一个线程发送信息
+   `Worker.prototype.onmessage`：用于接收另一个线程的回调函数
+   `Worker.prototype.postMessage`：向另一个线程发送信息
 3. 不足
    1. worker 内代码不能操作 DOM（全局对象不再是 window，不能更新 UI）
    2. 不能跨域加载 JS

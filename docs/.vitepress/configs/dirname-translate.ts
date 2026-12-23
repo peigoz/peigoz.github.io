@@ -15,8 +15,8 @@ export const DirnameTranslateMap = {
   tricks: '工具集散',
   rust: 'Rust',
   'bug-fix': '踩坑笔记',
-  agent: 'Agent',
-  model: '模型',
+  agent: 'Agent 工程',
+  model: 'AI 基础',
   sql: '数据库',
   basic: '基础',
   essay: '随笔'

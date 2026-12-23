@@ -1,5 +1,5 @@
 ---
-title: ES6知识点
+title: ES6 知识点
 date: 2021-03-08 15:45:06
 tags:
   - JavaScript
@@ -71,7 +71,7 @@ for (let i = 0; i < 3; i++) {
    ```
 
 3. const 定义变量必须同时赋值，不能先定义再赋值
-4. const 定义数组和对象时可通过方法修改，如果固定对象和数组，可通过 Object.freeze()方法冻结。
+4. const 定义数组和对象时可通过方法修改，如果固定对象和数组，可通过 `Object.freeze()` 方法冻结。
 
    ```javascript
    const arr = ['apple', 'banana']
@@ -142,20 +142,20 @@ import {a,b,c} from './mod'
 2. 优点：可以随意换行
 3. 关于字符串的一些方法
    - 字符串查找：
-     1. str.includes() 返回值 true/false
-     2. str.indexOf() 有返回索引位置，没有则返回-1
+     1. `str.includes()` 返回值 true/false
+     2. `str.indexOf()` 有返回索引位置，没有则返回-1
      3. 判断浏览器：includes，查找单词：正则表达式
    - 字符串是否以谁开头：
-     1. str.statsWith（检测信息） 返回值 true/false
+     1. `str.startsWith()`（检测信息） 返回值 true/false
      2. 正则表达式
    - 字符串是否以谁结尾：
-     1. str.endsWith（检测信息） 返回值 true/false
+     1. `str.endsWith`（检测信息） 返回值 true/false
      2. 正则表达式
    - 重复字符串：
-     1. str.repeat（重复次数）
+     1. `str.repeat`（重复次数）
    - 填充字符串：
-     1. str.padStart（整个字符串长度，填充数据） 从前面开始填充
-     2. str.padEnd（整个字符串长度，填充数据） 从后面开始填充
+     1. `str.padStart`（整个字符串长度，填充数据） 从前面开始填充
+     2. `str.padEnd`（整个字符串长度，填充数据） 从后面开始填充
 
 ## 函数的默认参数
 
@@ -244,13 +244,13 @@ show(1, 2, 3)
 
 ### forEach
 
-1. arr.forEach(function(val,index,arr){},[this 指向])
+1. `arr.forEach(function(val,index,arr){},[this 指向])`
 
 ### map
 
 1. `arr.map()` : '映射' 做数据交互时非常有用
 2. 正常情况下，需要配合 return，返回是一个新数组
-3. 若没有 return 则相当于 forEach，且返回一个数组，参数都为 undefined
+3. 若没有 return 则相当于 `forEach`，且返回一个数组，参数都为 undefined
 4. 注意：平时只要用 map，一定要有 return
 5. 作用：重新整理数据结构（后台返回 json 数据）
 
@@ -325,7 +325,7 @@ const newGraph = graph.reduce((graph, family) => {
 
 ### reduceRight
 
-1. `arr.reduceRight()`：与 reduce 区别在于 reduceRight 是从右往左计算的
+1. `arr.reduceRight()`：与 `reduce` 区别在于 `reduceRight` 是从右往左计算的
 
 ### 以上方法接收两个函数
 
@@ -335,9 +335,9 @@ const newGraph = graph.reduce((graph, family) => {
 ### for...of
 
 1. for...of...循环数组
-   1. arr.keys() 数组下标
-   2. arr.values() 数组的值
-   3. arr.entries() 数组的某一项
+   1. `arr.keys()` 数组下标
+   2. `arr.values()` 数组的值
+   3. `arr.entries()` 数组的某一项
 
 ```javascript
 let arr = ['apple', 'banana', 'orange', 'tomato']
@@ -380,8 +380,8 @@ let res = arr.find((val, index, arr) => {
 
 ### includes
 
-1. `arr.includes()`：和字符串的 str.includes()一样
-2. 区别 indexOf()，返回值不同。
+1. `arr.includes()`：和字符串的 `str.includes()` 一样
+2. 区别 `indexOf()`，返回值不同。
 
 ### Array.from()
 
@@ -447,7 +447,7 @@ console.log(Object.is(+0, -0)) //false
    1. 用来合并对象（json，数组）
    2. 合并参数
 2. 与...的区别：
-   1. Object.assign 会改变原数据，解构赋值不会改变原数据
+   1. `Object.assign` 会改变原数据，解构赋值不会改变原数据
 
 ```javascript
 let json = { a: 1 }
@@ -473,9 +473,9 @@ console.log(obj6) //{a:2,b:2,c:1}
 
 ### ES2017
 
-1. Object.keys()
-2. Object.entries()
-3. Object.values()
+1. `Object.keys()`
+2. `Object.entries()`
+3. `Object.values()`
 4. ...运算符
 5. 以上同数组的方法一致
 
@@ -635,7 +635,7 @@ export default 12
    3. 引入模块中数据不加{}表示引入模块的 default 并为其起别名
    4. 有提升效果，import 会自动提升至顶部，首先执行（类似函数提升）
    5. 导入的模块内容，如果模块里面有定时器更行数据，那么外部也会跟着改动，不像 Common 规范缓存。
-2. import()
+2. `import()`
    1. 类似 node 中的 require，可以动态引入，默认的 import 语法不能写到 if、for 之类里面，
    2. 返回值是一个 promise 对象，可以使用 then 等方法
    3. 优点：
@@ -683,9 +683,9 @@ export default 12
 
 1. 注意：ES6 类的定义没有提升特性，必须先定义再 new，在 ES5 中构造函数模拟就可以，函数有提升特性
 2. 矫正 this：
-   1. fn.call（this 指向，args1,args2...）
-   2. fn.apply（this 指向，[args1,args2...]）
-   3. fn.bind()
+   1. `fn.call`（this 指向，args1,args2...）
+   2. `fn.apply`（this 指向，[args1,args2...]）
+   3. `fn.bind()`
 
 ### class 里面取值函数（getter），存值函数（setter）
 
@@ -795,7 +795,7 @@ class worker extends Person {
 ## symbol 数据类型
 
 1. Symbol 不能像 Number、String、Array 类型那样使用 new
-2. Symbol() 返回值是一个唯一值，用来做为一个 key，定义一些唯一或者私有的数据
+2. `Symbol()` 返回值是一个唯一值，用来做为一个 key，定义一些唯一或者私有的数据
 3. 用 typeof 检测会返回 symbol
 4. symbol 是一个单独的数据类型，就叫 symbol，基本类型
 5. 如果 symbol 作为 key，用 for in 循环不会遍历 symbol 直接跳过，
@@ -817,7 +817,7 @@ for (let key in json) {
 
 1. 解决异步深度嵌套的问题（现在一般用 async）
 2. 可使用 for...of...自动遍历 generator，但是 return 的返回值不会遍历
-3. generator 不仅可以配合 for...of...还可以通过解构赋值、扩展运算符、Array.from 将值赋给相应对象
+3. generator 不仅可以配合 for...of...还可以通过解构赋值、扩展运算符、`Array.from` 将值赋给相应对象
 4. generator 也可结合 axios 数据请求
 5. 关于异步的解决方案：
    1. 回调函数
@@ -968,16 +968,16 @@ async function fn(){
 
 1. 类似数组，区别是 set 数组成员中不能有重复的值，后面添加的重复的值不会显示出来
 2. set 数组中的 key 和 value 值相等
-3. 可使用 for...of...、forEach 循环遍历 Set 数组
-4. 初始化只能添加数组，不能添加对象，如果需要往 set 数组中添加对象，需要使用 add()方法
+3. 可使用 for...of...、`forEach` 循环遍历 Set 数组
+4. 初始化只能添加数组，不能添加对象，如果需要往 set 数组中添加对象，需要使用 `add()` 方法
 
 ### 使用 set
 
-1. Set.size 返回 Set 数组中成员的个数（Set 数组长度）
-2. Set.add() 往 Set 数组中添加新值
-3. Set.delete() 往 Set 数组中删除值
-4. Set.has() 检测 Set 数组中是否有某个值，返回值为 true/false
-5. Set.clear() 清空 Set 数组
+1. `Set.size` 返回 Set 数组中成员的个数（Set 数组长度）
+2. `Set.add()` 往 Set 数组中添加新值
+3. `Set.delete()` 往 Set 数组中删除值
+4. `Set.has()` 检测 Set 数组中是否有某个值，返回值为 true/false
+5. `Set.clear()` 清空 Set 数组
 
 ```javascript
 //定义一个set
@@ -1025,7 +1025,7 @@ console.log(set) //2,4,6
 
 ### WeakSet（不推荐使用）
 
-1. WeakSet 没有 size、clear()
+1. WeakSet 没有 size、`clear()`
 2. 官方建议：
    1. new Set([]) 存储数组
    2. new WeakSet({}) 存储 json 对象
@@ -1042,7 +1042,7 @@ console.log(set) //2,4,6
 2. Map.get(key) 获取 key 值对应的 value
 3. Map.delete(key) 删除 key 值对应的项
 4. Map.has(key) 判断有没有 key
-5. Map.clear() 清空 Map
+5. `Map.clear()` 清空 Map
 
 ```javascript
 let map = new Map()
@@ -1080,25 +1080,25 @@ map.forEach((value, index) => {
 2. 八进制（Oct）：let b = 0o701
 3. 十六进制（Hex）：let c = #ccc
 4. Number 上的方法：
-   1. Number.isFinite() 判断是否是数值（负值小数也是数值，但 NaN 不是）
-   2. Number.isInteger() 判断是否是整数
-   3. Number.Number() 将基本数据类型的数字转换为 Number 对象
-   4. Number.parseInt() 字符串转换为整数
-   5. Number.parseFloat() 字符串转换为浮点数
-   6. Number.isSafeInteger() 判断是否是安全整数
-   7. Number.MAX_SAFE_INTEGER 最大安全整数
-   8. Number.MIN_SAFE_INTEGER 最小安全整数
+   1. `Number.isFinite()` 判断是否是数值（负值小数也是数值，但 NaN 不是）
+   2. `Number.isInteger()` 判断是否是整数
+   3. `Number.Number()` 将基本数据类型的数字转换为 Number 对象
+   4. `Number.parseInt()` 字符串转换为整数
+   5. `Number.parseFloat()` 字符串转换为浮点数
+   6. `Number.isSafeInteger()` 判断是否是安全整数
+   7. `Number.MAX_SAFE_INTEGER` 最大安全整数
+   8. `Number.MIN_SAFE_INTEGER` 最小安全整数
 5. 安全整数：-（2**53-1）~（2**53-1）
 6. Math 上的方法：
-   1. Math.abs() 返回绝对值
-   2. Math.sqrt() 返回平方根
-   3. Math.cbrt() 返回开立方根
-   4. Math.sin() 返回正弦
-   5. Math.trunc() 截取保留浮点数中的整数部分
-   6. Math.sign() 判断是否是负数，负数返回-1，整数返回 1，0 返回 0，-0 返回-0，非数值返回 NaN
-   7. Math.ceil() 向上舍入
-   8. Math.floor() 向下舍入
-   9. Math.round() 四舍五入
+   1. `Math.abs()` 返回绝对值
+   2. `Math.sqrt()` 返回平方根
+   3. `Math.cbrt()` 返回开立方根
+   4. `Math.sin()` 返回正弦
+   5. `Math.trunc()` 截取保留浮点数中的整数部分
+   6. `Math.sign()` 判断是否是负数，负数返回-1，整数返回 1，0 返回 0，-0 返回-0，非数值返回 NaN
+   7. `Math.ceil()` 向上舍入
+   8. `Math.floor()` 向下舍入
+   9. `Math.round()` 四舍五入
 
 ## ES9 新增
 
@@ -1151,7 +1151,7 @@ str.replace(reg, (...args) => {
 })
 ```
 
-3.dotAll 模式 /s 1. 之前 '.' 在正则里表示匹配任意东西，但是不包括\n、\t 等，加上 s 后'.'会匹配任意东西包括\n、\t 等
+3. `dotAll` 模式 /s 1. 之前 '.' 在正则里表示匹配任意东西，但是不包括\n、\t 等，加上 s 后'.'会匹配任意东西包括\n、\t 等
 
 ```javascript
 let reg = /^\w+.\w+$/s
@@ -1177,9 +1177,9 @@ console.log(fn`aaa`) //AAA
 
 ### Reflect：反射
 
-1. 类似 fn.call()、fn.apply()
-2. Reflect.apply（fn[调用的函数],this[this 指向],args[参数数组]）
-3. Object.xxx 语言内部方法未来将逐渐放到 Reflect 对象身上，未来将通过 Reflect 对象身上直接拿到语言内部的方法
+1. 类似 `fn.call()`、`fn.apply()`
+2. `Reflect.apply`（fn[调用的函数],this[this 指向],args[参数数组]）
+3. `Object.xxx` 语言内部方法未来将逐渐放到 Reflect 对象身上，未来将通过 Reflect 对象身上直接拿到语言内部的方法
 
 ```javascript
 handler:{

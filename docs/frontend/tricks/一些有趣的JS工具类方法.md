@@ -1,5 +1,5 @@
 ---
-title: 一些有趣的JS工具方法
+title: 一些有趣的 JS 工具方法
 date: 2021-01-15 16:22:46
 tags:
   - JavaScript
@@ -146,7 +146,7 @@ function throttle(func, wait) {
 :::
 
 1. 无论是防抖还是节流函数都有他们局限性，在用户频繁输入但是又要获取最后一次输入时的结果时，明显上面都无法满足需求，所以需要对他们进行改造。
-2. 使用场景：如本地保存用户输入数据至 localStorage 或 sessionStorage，即要保证不频繁保存，又要保证保存用户最后一次输入结果。
+2. 使用场景：如本地保存用户输入数据至 `localStorage` 或 `sessionStorage`，即要保证不频繁保存，又要保证保存用户最后一次输入结果。
 
 ```JavaScript
 

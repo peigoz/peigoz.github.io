@@ -1,5 +1,5 @@
 ---
-title: JS隐式类型转换
+title: JS 隐式类型转换
 date: 2021-01-20 20:56:43
 tags:
   - JavaScript
@@ -82,7 +82,7 @@ publish: true
 
 ## 其他类型转换为 Boolean
 
-1. 使用 Boolean()函数
+1. 使用 `Boolean()` 函数
 
    1. 数字 --> 布尔值
 

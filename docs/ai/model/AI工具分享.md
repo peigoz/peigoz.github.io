@@ -46,7 +46,7 @@ graph TD
 
 <img src="https://blog.peigoz.cn/peigo/2026-12-04-22-45-42.webp" alt="superagent" style="width: 100%;height: auto;object-fit: contain;" />
 
-输出的本地Demo也是能用的：
+输出的本地 Demo 也是能用的（用的 qwen-plus 写的，忽略样式）：
 
 ![calculator](https://blog.peigoz.cn/peigo/2026-12-04-23-01-28.webp)
 

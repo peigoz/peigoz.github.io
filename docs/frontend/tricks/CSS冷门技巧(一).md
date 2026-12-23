@@ -1,5 +1,5 @@
 ---
-title: CSS冷门技巧(一)
+title: CSS 冷门技巧(一)
 date: 2023-07-02 23:45:43
 tags:
  - CSS
@@ -93,6 +93,6 @@ publish: true
 
 ::: info
 参考 [玩转 CSS 的艺术之美](https://juejin.cn/book/6850413616484040711/section/6850413616580657159?scrollMenuIndex=1)  
-参考 [使用will-change来提高页面的渲染速度](https://juejin.cn/post/7015387929870598158)  
+参考 [使用 will-change 来提高页面的渲染速度](https://juejin.cn/post/7015387929870598158)  
 参考 [使用 content-visibility 优化渲染性能](https://juejin.cn/post/7108921365628977166#heading-7)  
 :::
