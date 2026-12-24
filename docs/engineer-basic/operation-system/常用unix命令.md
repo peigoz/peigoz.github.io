@@ -4,7 +4,7 @@ date: 2023-08-01 00:02:07
 tags:
  - Linux
 publish: true
-top: 2
+sticky: 1
 ---
 
 ## 通用快捷键

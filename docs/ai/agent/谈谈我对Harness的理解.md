@@ -2,9 +2,10 @@
 title: 谈谈我对 Harness 的理解
 date: 2026-12-18 21:47:56
 tags:
-  - Agent
+  - AI
 isShowComments: true
 publish: true
+top: 2
 ---
 
 ## Harness 是什么？
