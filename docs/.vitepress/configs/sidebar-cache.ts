@@ -11,6 +11,7 @@ export const sidebarCache = {
     "RAG查询质量优化.md",
     "关于Agent上下文压缩的一些事.md",
     "谈谈我对Agent的理解.md",
+    "谈谈我对Harness的理解.md",
   ],
   "./docs/ai/essay": [
     "为什么AI时代我看好Rust.md",
