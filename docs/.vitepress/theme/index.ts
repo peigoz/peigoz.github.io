@@ -3,6 +3,7 @@ import BlogTheme from '@sugarat/theme'
 import type {EnhanceAppContext} from 'vitepress'
 import XmindViewer from './components/XmindViewer.vue'
 import UserThemeToggle from './components/UserThemeToggle.vue'
+import "vitepress-markdown-timeline/dist/theme/index.css";
 
 // 自定义样式重载
 import './style.scss'

@@ -5,7 +5,9 @@ import { nav } from './configs/nav.ts'
 import { sidebar } from './configs/sidebar.ts'
 import { BLOG_ASSET_BASE } from './configs/constants.ts'
 import { fmTitlePlugin } from 'vitepress-plugin-frontmatter'
+import timeline from "vitepress-markdown-timeline";
 import llmstxt from 'vitepress-plugin-llms'
+import timeline from 'element-plus/es/components/timeline/index.mjs'
 // 如果使用 GitHub/Gitee Pages 等公共平台部署
 // 通常需要修改 base 路径，通常为“/仓库名/”
 // 如果项目名已经为 name.github.io 域名，则不需要修改！
@@ -113,6 +115,7 @@ export default defineConfig({
     config: (...args) => {
       blogTheme.markdown?.config?.(...args)
       args[0].use(fmTitlePlugin)
+      args[0].use(timeline)
     },
   },
 })
