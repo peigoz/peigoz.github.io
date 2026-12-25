@@ -94,3 +94,75 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      # Pages 部署完成后立刻刷新腾讯云 CDN 的首页与全局索引，避免等待缓存自然过期
+      - name: Purge Tencent CDN cache
+        if: github.event_name != 'pull_request'
+        env:
+          TENCENTCLOUD_SECRET_ID: ${{ secrets.TENCENTCLOUD_SECRET_ID }}
+          TENCENTCLOUD_SECRET_KEY: ${{ secrets.TENCENTCLOUD_SECRET_KEY }}
+        run: |
+          if [ -z "$TENCENTCLOUD_SECRET_ID" ] || [ -z "$TENCENTCLOUD_SECRET_KEY" ]; then
+            echo "未配置 TENCENTCLOUD_SECRET_ID / TENCENTCLOUD_SECRET_KEY，跳过 CDN 刷新"
+            exit 0
+          fi
+          node --input-type=module <<'EOF'
+          import { createHmac, createHash } from 'node:crypto'
+
+          const host = 'cdn.tencentcloudapi.com'
+          const service = 'cdn'
+          const contentType = 'application/json; charset=utf-8'
+          const timestamp = Math.floor(Date.now() / 1000)
+          const date = new Date(timestamp * 1000).toISOString().slice(0, 10)
+          const payload = JSON.stringify({
+            Urls: [
+              'https://peigoz.cn/',
+              'https://peigoz.cn/index.html',
+              'https://peigoz.cn/llms.txt',
+              'https://peigoz.cn/llms-full.txt',
+              'https://peigoz.cn/sitemap.xml',
+              'https://peigoz.cn/hashmap.json',
+            ],
+          })
+
+          const sha256 = (s) => createHash('sha256').update(s).digest('hex')
+          const hmac = (key, s) => createHmac('sha256', key).update(s).digest()
+          const canonicalRequest = [
+            'POST', '/', '',
+            `content-type:${contentType}`,
+            `host:${host}`,
+            '',
+            'content-type;host',
+            sha256(payload),
+          ].join('\n')
+          const stringToSign = [
+            'TC3-HMAC-SHA256',
+            timestamp,
+            `${date}/${service}/tc3_request`,
+            sha256(canonicalRequest),
+          ].join('\n')
+          const signingKey = hmac(
+            hmac(hmac(`TC3${process.env.TENCENTCLOUD_SECRET_KEY}`, date), service),
+            'tc3_request'
+          )
+          const signature = createHmac('sha256', signingKey).update(stringToSign).digest('hex')
+          const authorization = `TC3-HMAC-SHA256 Credential=${process.env.TENCENTCLOUD_SECRET_ID}/${date}/${service}/tc3_request, SignedHeaders=content-type;host, Signature=${signature}`
+
+          const res = await fetch(`https://${host}/`, {
+            method: 'POST',
+            headers: {
+              Authorization: authorization,
+              'Content-Type': contentType,
+              'X-TC-Action': 'PurgeUrlsCache',
+              'X-TC-Timestamp': String(timestamp),
+              'X-TC-Version': '2018-06-06',
+            },
+            body: payload,
+          })
+          const data = await res.json()
+          if (!res.ok || data.Response?.Error) {
+            console.error('CDN 刷新失败:', JSON.stringify(data))
+            process.exit(1)
+          }
+          console.log('CDN 刷新任务已提交:', data.Response.TaskId)
+          EOF
