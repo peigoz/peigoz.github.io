@@ -440,7 +440,7 @@ flowchart LR
     A -.->|"SDK + OTel"| O["可观测性平台<br/>调用链 / 推理过程 / 工具调用"]
 ```
 
-![harness-self-reflection-sprint-prompt-20261224-191734](https://blog.peigoz.cn/peigo/harness-self-reflection-sprint-prompt-20261224-191734.webp-to.webp)
+![harness-self-reflection-sprint-prompt-20261224-191734](https://blog.peigoz.cn/peigo/harness-self-reflection-sprint-prompt-20261224-191734.webp)
 
 ## 最佳实践
 
