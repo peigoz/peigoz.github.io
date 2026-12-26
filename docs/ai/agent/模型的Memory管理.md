@@ -26,7 +26,7 @@ flowchart LR
 
 说到底，记忆不是一次写入就一劳永逸的资产，而是一份**会随时间折旧的数据**，得持续保养。
 
-![mysql-postgresql-20261225-225139](https://blog.peigoz.cn/peigo/mysql-postgresql-20261225-225139.webp)
+<img-auto-parallax src="https://blog.peigoz.cn/peigo/mysql-postgresql-20261225-225139.webp" alt="mysql-postgresql" />
 
 ## 记忆会出现什么问题
 
