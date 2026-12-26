@@ -343,10 +343,11 @@ flowchart TD
 
 分块没有银弹，它本质上是三个目标之间的权衡：**检索要精准、上下文要完整、工程成本要可控**。真正决定方案好坏的，不是分块算法有多复杂，而是它有没有让你的检索器稳定找到回答所需的那段信息。
 
-## 参考资料
+::: info 参考资料
 
 - [LangChain：Chunk documents for retrieval](https://docs.langchain.com/oss/javascript/langchain/chunking)
 - [LangChain：RecursiveCharacterTextSplitter](https://docs.langchain.com/oss/javascript/integrations/splitters/recursive_text_splitter)
 - [Anthropic：Contextual retrieval in AI systems](https://www.anthropic.com/research/contextual-retrieval)
 - [cAST: AST-Based Chunking for Code RAG - arXiv](https://arxiv.org/html/2506.15655v1)
 - [RAG Chunking Strategies: The 2026 Benchmark Guide - PremAI](https://blog.premai.io/rag-chunking-strategies-the-2026-benchmark-guide/)
+:::
