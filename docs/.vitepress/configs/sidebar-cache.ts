@@ -14,6 +14,7 @@ export const sidebarCache = {
     "谈谈我对Harness的理解.md",
     "模型的结构化输出.md",
     "模型的Memory管理.md",
+    "RAG的分块策略优化.md",
   ],
   "./docs/ai/essay": [
     "为什么AI时代我看好Rust.md",
