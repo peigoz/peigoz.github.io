@@ -2,7 +2,7 @@
 title: RAG 分块策略优化
 date: 2026-12-26 18:46:57
 tags:
- - AI
+  - AI
 isShowComments: true
 publish: true
 ---
@@ -155,41 +155,41 @@ Overlap 和父子分块看起来都像“补上下文”，但完全不同：**O
 
 1. **优先用确定性元数据**：文档标题、章节路径、URL、版本、日期、页码。成本最低，应该默认做。
 
-    ```js
-    // 文档标题层级：## 功能开关 → ### 实验模式 → #### 默认值
-    const chunk = {
-      text: "这个功能默认关闭，只有在开启实验模式后才会生效。",
-      metadata: {
-        h2: "功能开关",
-        h3: "实验模式",
-        h4: "默认值",
-        source: "deploy-guide.md",
-      },
-    }
+   ```js
+   // 文档标题层级：## 功能开关 → ### 实验模式 → #### 默认值
+   const chunk = {
+     text: "这个功能默认关闭，只有在开启实验模式后才会生效。",
+     metadata: {
+       h2: "功能开关",
+       h3: "实验模式",
+       h4: "默认值",
+       source: "deploy-guide.md",
+     },
+   };
 
-    // 用标签隔开标题路径与原文，metadata 仍单独存一份供过滤和引用
-    const headingPath = ["h2", "h3", "h4"]
-      .map((level) => chunk.metadata[level])
-      .filter(Boolean)
-      .join(" > ")
+   // 用标签隔开标题路径与原文，metadata 仍单独存一份供过滤和引用
+   const headingPath = ["h2", "h3", "h4"]
+     .map((level) => chunk.metadata[level])
+     .filter(Boolean)
+     .join(" > ");
 
-    const contextualText = [
-      `<metadata>${headingPath}</metadata>`,
-      `<chunk>${chunk.text}</chunk>`,
-    ].join("\n")
-    ```
+   const contextualText = [
+     `<metadata>${headingPath}</metadata>`,
+     `<chunk>${chunk.text}</chunk>`,
+   ].join("\n");
+   ```
 
 2. **局部上下文摘要**：让 LLM 根据整篇文档，为当前 Chunk 生成一句“这段内容在讲什么、属于哪个主题”的简短说明。这里注意摘要只负责定位，原始 Chunk 才是事实来源。LLM 生成上下文时也可能编，原文必须保留。
 
-    ```txt
-    <summary>
-    出自《部署指南》「功能开关 / 实验模式」，说明 v2.4 里实验模式相关开关的默认值。
-    </summary>
-    ---
-    <chunk>
-    这个功能默认关闭，只有在开启实验模式后才会生效。
-    </chunk>
-    ```
+   ```txt
+   <summary>
+   出自《部署指南》「功能开关 / 实验模式」，说明 v2.4 里实验模式相关开关的默认值。
+   </summary>
+   ---
+   <chunk>
+   这个功能默认关闭，只有在开启实验模式后才会生效。
+   </chunk>
+   ```
 
 3. **组合后建立索引**：把上下文和原始 Chunk 拼在一起做 Embedding，有条件的话也一起做 BM25 索引。
 
@@ -222,13 +222,13 @@ Markdown 可以按标题层级切成 Section，再在 Section 内部递归分块
 
 不同内容的处理方式也不一样：
 
-| 内容类型 | 优先边界 | 注意事项 |
-| --- | --- | --- |
-| 普通散文 | 段落、句子 | 避免把条件句和结论拆开 |
-| Markdown / HTML | 标题、Section、段落 | 把标题路径写进 metadata |
-| 表格 | 行组 | 表头要重复，不能只有表体 |
-| 代码 | 函数、类、模块 | 尽量保留签名、注释和依赖关系 |
-| PDF | 页面、章节、表格 | 先解决提取乱码和阅读顺序问题 |
+| 内容类型        | 优先边界            | 注意事项                     |
+| --------------- | ------------------- | ---------------------------- |
+| 普通散文        | 段落、句子          | 避免把条件句和结论拆开       |
+| Markdown / HTML | 标题、Section、段落 | 把标题路径写进 metadata      |
+| 表格            | 行组                | 表头要重复，不能只有表体     |
+| 代码            | 函数、类、模块      | 尽量保留签名、注释和依赖关系 |
+| PDF             | 页面、章节、表格    | 先解决提取乱码和阅读顺序问题 |
 
 表格尤其容易被普通 splitter 切坏。更好的做法是把表格识别出来，按行分组；如果一张表太长，就拆成多个块，但每个块都带上表头，否则“2026 年营收”这一列脱离表头之后毫无意义。
 
@@ -240,17 +240,17 @@ Markdown 可以按标题层级切成 Section，再在 Section 内部递归分块
 
 LangChain 的文本切分器主要在 `@langchain/textsplitters` 包里，常见的有这么几类：
 
-| Splitter | 用途 | 适合场景 |
-| --- | --- | --- |
-| `RecursiveCharacterTextSplitter` | 按分隔符递归切分，默认按字符计数 | 通用文本的默认起点 |
-| `TokenTextSplitter` | 按 token 窗口切分 | 需要严格控制模型输入长度 |
-| `MarkdownTextSplitter` | 利用 Markdown 结构切分 | 标题层级清晰的文档 |
-| `RecursiveCharacterTextSplitter.fromLanguage()` | 使用语言相关的分隔符 | 代码文本，但不等同于 AST |
+| Splitter                                        | 用途                             | 适合场景                 |
+| ----------------------------------------------- | -------------------------------- | ------------------------ |
+| `RecursiveCharacterTextSplitter`                | 按分隔符递归切分，默认按字符计数 | 通用文本的默认起点       |
+| `TokenTextSplitter`                             | 按 token 窗口切分                | 需要严格控制模型输入长度 |
+| `MarkdownTextSplitter`                          | 利用 Markdown 结构切分           | 标题层级清晰的文档       |
+| `RecursiveCharacterTextSplitter.fromLanguage()` | 使用语言相关的分隔符             | 代码文本，但不等同于 AST |
 
 示例：
 
 ```ts
-import { RecursiveCharacterTextSplitter } from "@langchain/textsplitters"
+import { RecursiveCharacterTextSplitter } from "@langchain/textsplitters";
 
 const splitter = new RecursiveCharacterTextSplitter({
   chunkSize: 800,
@@ -258,14 +258,14 @@ const splitter = new RecursiveCharacterTextSplitter({
   separators: [
     // 内置 markdown 分隔符不包含 H1，手动加下
     "\n# ",
-    ...RecursiveCharacterTextSplitter.getSeparatorsForLanguage('markdown'), 
+    ...RecursiveCharacterTextSplitter.getSeparatorsForLanguage("markdown"),
   ],
-})
+});
 
 const chunks = await splitter.createDocuments(
   [markdown],
-  [{ source: "deploy-guide.md", section: "部署" }]
-)
+  [{ source: "deploy-guide.md", section: "部署" }],
+);
 ```
 
 ::: warning
@@ -306,15 +306,17 @@ AST 也不是银弹。动态语言、生成代码、跨文件引用和宏模板�
 
 很多 RAG 系统刚上线时效果不错，文档迭代几次后开始返回旧内容，问题通常不在检索算法，而在索引更新没做完整。
 
+块最终落到哪些存储里（向量库、倒排索引、元数据、对象存储等）是另一层问题，见 [RAG 细讲](./RAG细讲.md#存储方案)。
+
 ## 怎么选
 
 先看一个反直觉的基准。PremAI 汇总的 [FloTorch 2026 测试](https://www.premai.io/blog/rag-chunking-strategies-the-2026-benchmark-guide/) 覆盖 50 篇学术论文、约 90 万 token，固定使用同一套 Embedding 和生成模型，并给每种策略相近的上下文预算，比较的是端到端回答准确率：
 
-| 策略 | 端到端准确率 |
-| --- | --- |
-| 递归分块 512 token | 69% |
-| 固定大小 512 token | 67% |
-| 语义分块 | 54% |
+| 策略               | 端到端准确率 |
+| ------------------ | ------------ |
+| 递归分块 512 token | 69%          |
+| 固定大小 512 token | 67%          |
+| 语义分块           | 54%          |
 
 这组数字只覆盖单一策略；父子分块、结构感知、上下文增强属于组合方案，收益要靠自己的端到端评估来定。
 

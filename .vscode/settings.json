@@ -1,8 +1,6 @@
 {
   "editor.defaultFormatter": "oxc.oxc-vscode",
-  "cSpell.words": [
-    "Vitepress"
-  ],
+  "cSpell.words": ["Vitepress"],
   "[markdown]": {
     "editor.defaultFormatter": "DavidAnson.vscode-markdownlint"
   },
@@ -14,5 +12,5 @@
     "**/.DS_Store": true,
     "**/Thumbs.db": true,
     "**/node_modules": true
-  },
+  }
 }
