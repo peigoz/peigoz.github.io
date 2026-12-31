@@ -18,8 +18,8 @@ export const sidebarCache = {
     "RAG细讲.md",
   ],
   "./docs/ai/essay": [
-    "为什么AI时代我看好Rust.md",
     "我对AI的一些看法.md",
+    "为什么AI时代我看好Rust.md",
   ],
   "./docs/backend/basic": [
     "缓存.md",
