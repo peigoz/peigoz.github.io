@@ -13,7 +13,7 @@ RAG（Retrieval-Augmented Generation，检索增强生成）最早由 Lewis 等�
 
 这样一来，模型不必把私有文档、最新财报、内部 Wiki 全塞进参数里，需要时查一下就行。它主要解决四件事：知识过时、私有数据进不去模型、回答要能溯源、降低胡编的概率——但**降低不等于消灭**：检索出来的信息里没有答案，模型照样答不出来。
 
-![rag-library-scene-20261230-220000](https://blog.peigoz.cn/peigo/rag-library-scene-20261230-220000.png-to.webp)
+<img-auto-parallax src="https://blog.peigoz.cn/peigo/rag-library-scene-20261230-220000.png-to.webp" alt="rag-library-scene" />
 
 ## 是否要用 RAG
 
