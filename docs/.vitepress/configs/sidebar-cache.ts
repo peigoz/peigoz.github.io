@@ -10,7 +10,7 @@ export const sidebarCache = {
     "AI设计模式理解与能力选择.md",
     "谈谈我对Agent的理解.md",
     "谈谈我对Harness的理解.md",
-    "关于Agent上下文压缩的一些事.md",
+    "Agent上下文压缩.md",
     "模型的结构化输出.md",
     "模型的Memory管理.md",
     "RAG查询质量优化.md",
