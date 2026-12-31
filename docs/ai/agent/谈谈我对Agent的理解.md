@@ -86,7 +86,7 @@ flowchart TB
 
 随着会话的进行，Agent 的 History Context 会不断增大，所以 Context 这里更多是怎么处理上下文暴增的问题。总的来说，上下文的处理一般有以下策略：
 
-- **Offloading（卸载）**：与 Compaction 不同的是，Compaction 把工具结果替换为 `[Old tool result cleared]`，而 Offloading 是把结果迁移到文件系统中，同时在上下文中留下一个引用（`Content Path: /tmp/call-result.ts`），后续模型需要时再读回来。对于多个工具调用的请求（例如查询多个城市的天气），也可以让模型输出成 js/python 脚本，整个过程上下文里只有"我写了一段脚本"和"脚本执行完了，结果在 /tmp/weather.json"，中间的过程由机器来执行，跟模型无关。
+- **Offloading（卸载）**：与 Compaction 不同的是，Compaction 把工具结果替换成占位符，而 Offloading 是把结果迁移到文件系统中，同时在上下文中留下一个引用（`Content Path: /tmp/call-result.ts`），后续模型需要时再读回来。对于多个工具调用的请求（例如查询多个城市的天气），也可以让模型输出成 js/python 脚本，整个过程上下文里只有"我写了一段脚本"和"脚本执行完了，结果在 /tmp/weather.json"，中间的过程由机器来执行，跟模型无关。
 - **Compaction（紧凑化）**：不改对话结构，只缩小内容。比如把老旧的工具结果替换成一个占位符（`[Old tool result cleared]`），或者把所有图片块替换成 `[image]` 文本标记（文档类附件也同样处理）。消息还在，结构不变，只是每条消息变小了。
 - **Truncated（截断）**：截断同样会破坏消息结构，但是相对 Summarization 来说操作要简单许多。一般有以下几种策略：
 

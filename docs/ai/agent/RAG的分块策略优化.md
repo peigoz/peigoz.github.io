@@ -195,7 +195,7 @@ Overlap 和父子分块看起来都像“补上下文”，但完全不同：**O
 
 Anthropic 的 [Contextual Retrieval](https://www.anthropic.com/research/contextual-retrieval) 就是这步组合落库的典型做法：给每个 Chunk 前置一段约 50 到 100 token 的局部上下文，再分别用于 Embedding 和 BM25。他们在自己的测试集上，把 top-20 检索失败率从 5.7% 降到了 3.7%；叠加 Contextual BM25 后降到了 2.9%。这是特定数据集上的结果，不是通用承诺，但足够说明“块离开文档后缺上下文”是一个真实问题。
 
-LLM 摘要生成落地有两个细节：
+LLM 摘要生成落地有三个细节：
 
 - **Prompt 指令**：上下文摘要不是“文档级摘要”，而是“块级定位锚点”。需要强调“将该块置于整个文档上下文中以改进搜索检索”，而非“请总结这段文字” / “提供背景信息”这种模糊指令。
 - **传入原文对照**：必须传入 WHOLE_DOCUMENT（利用 Prompt Caching 降本），让 LLM 基于全文精准定位。而不是只给 Chunk 让 LLM 猜上下文。

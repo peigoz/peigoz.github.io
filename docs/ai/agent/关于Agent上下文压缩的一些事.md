@@ -68,7 +68,7 @@ graph LR
 具体的，哪些工具的结果可以被清理？主要有以下几种：
 
 - 工具返回结果：Read、Bash（shell 命令）、Grep、Glob、WebSearch、WebFetch，这些查询类工具的结果是一次性的；
-- 工具调用参数：Edit、Write，因为它们的输入参数（文件完整内容）往往比返回值更大。两类加在一起，覆盖了绝大部分的 token 大户；
+- 工具调用参数：Edit、Write，因为它们的输入参数（文件完整内容）往往比返回值更大。前两类加在一起，覆盖了绝大部分的 token 大户；
 - 生成的图片和各种附件等。
 
 对于这类消息，Claude Code 的做法是不删消息，只替换工具结果的内容，把那 3000 token 的文件内容换成一句话——`[Old tool result cleared]`；Manus 的做法是"把文件系统当外挂大脑"——不删信息，把信息搬到更便宜的存储介质上，比如本地硬盘，改为 `[调用结果已存到: /tmp/call-result.ts]`；OpenClaw 的思路和 Claude Code 类似，还多做了一层 Tool Result Guard(截断工具结果)——针对单个工具调用结果，如果超过上下文窗口的 50%，会在内容的 70% 位置找最近的换行符切断，附加 `[truncated: output exceeded context limit]`。
